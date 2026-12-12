@@ -3,202 +3,889 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CAO - 미니게임 존</title>
+    <title>CAO - Campus All In One | 미니게임 존</title>
     <link rel="stylesheet" href="common.css">
+    <style>
+        .game-selector-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+            margin-bottom: 1.5rem;
+        }
+
+        .game-tab-btn {
+            background: #ffffff;
+            border: 1.5px solid #e0e7ff;
+            border-radius: 18px;
+            padding: 14px 16px;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            color: var(--text-strong);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .game-tab-btn:hover {
+            transform: translateY(-2px);
+            border-color: #a5b4fc;
+            background: #fafaff;
+        }
+
+        .game-tab-btn.active {
+            background: linear-gradient(135deg, #eef2ff 0%, #fce7f3 100%);
+            border-color: #818cf8;
+            box-shadow: 0 10px 24px rgba(129, 140, 248, 0.22);
+        }
+
+        .game-tab-title {
+            font-weight: 800;
+            font-size: 0.98rem;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .game-tab-desc {
+            font-size: 0.8rem;
+            color: var(--muted);
+            display: block;
+        }
+
+        .game-stage-card {
+            background: rgba(255, 255, 255, 0.94);
+            border: 1.5px solid #e0e7ff;
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .game-panel {
+            display: none;
+        }
+
+        .game-panel.active {
+            display: block;
+        }
+
+        .game-hud {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+            padding: 12px 16px;
+            background: #f8faff;
+            border-radius: 16px;
+            border: 1px solid #e0e7ff;
+        }
+
+        .game-stat-group {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            font-weight: 700;
+            font-size: 0.92rem;
+            color: var(--text-strong);
+        }
+
+        .game-canvas-box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #fafaff;
+            border: 1.5px solid #e0e7ff;
+            border-radius: 18px;
+            padding: 14px;
+            overflow-x: auto;
+        }
+
+        canvas.cao-game-canvas {
+            background: #ffffff;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            max-width: 100%;
+            display: block;
+        }
+
+        /* 2048 스타일 그리드 */
+        .board-2048 {
+            display: grid;
+            grid-template-columns: repeat(4, 76px);
+            gap: 10px;
+            background: #ede9fe;
+            padding: 12px;
+            border-radius: 16px;
+            margin: 0 auto;
+            width: fit-content;
+        }
+
+        .tile-2048 {
+            width: 76px;
+            height: 76px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.25rem;
+            background: #f5f3ff;
+            color: #4c1d95;
+            user-select: none;
+        }
+
+        /* 메모리 카드 그리드 */
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(70px, 1fr));
+            gap: 10px;
+            max-width: 360px;
+            margin: 0 auto;
+        }
+
+        .memory-card-btn {
+            aspect-ratio: 1 / 1;
+            border-radius: 14px;
+            border: 1.5px solid #ddd6fe;
+            background: linear-gradient(135deg, #e0e7ff 0%, #fce7f3 100%);
+            font-size: 1.5rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform 0.15s ease, background 0.15s ease;
+            color: #312e81;
+        }
+
+        .memory-card-btn.revealed,
+        .memory-card-btn.matched {
+            background: #ffffff;
+            border-color: #818cf8;
+            transform: scale(0.98);
+        }
+
+        /* 두더지(학점/과제) 잡기 그리드 */
+        .mole-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            max-width: 360px;
+            margin: 0 auto;
+        }
+
+        .mole-hole-btn {
+            height: 92px;
+            border-radius: 18px;
+            border: 1.5px solid #e0e7ff;
+            background: #f5f3ff;
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: all 0.12s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mole-hole-btn.active-mole {
+            background: linear-gradient(135deg, #fce7f3 0%, #e0e7ff 100%);
+            border-color: #f472b6;
+            transform: translateY(-3px);
+        }
+
+        /* 숫자야구 */
+        .bulls-history {
+            margin-top: 14px;
+            max-height: 180px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .bulls-item {
+            padding: 8px 12px;
+            border-radius: 10px;
+            background: #f8faff;
+            border: 1px solid #e0e7ff;
+            font-size: 0.9rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .touch-pad-row {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+    </style>
 </head>
 <body>
     <header id="app-header"></header>
 
     <main>
-        <div class="page-header">
-            <h2>🎮 미니게임 존 (공강 아케이드)</h2>
-            <p>수업 사이 공강 시간에 가볍게 즐기는 두뇌·순발력 미니게임! 모든 전적은 마이페이지에 기록됩니다.</p>
-        </div>
+        <section class="card" style="margin-bottom: 1.25rem;">
+            <h3>
+                <span>🎮 캠퍼스 공강 미니게임 존</span>
+                <span class="pill-badge pill-lavender">총 6종 수록</span>
+            </h3>
+            <p style="color: var(--muted); font-size: 0.92rem; margin-bottom: 14px;">
+                수업 사이 공강 시간이나 쉬는 시간에 가볍게 즐길 수 있는 미니게임 6종입니다. 원하는 게임을 선택해 플레이하세요!
+            </p>
 
-        <div class="grid-3">
-            <!-- 1. 3자리 숫자야구 -->
-            <section class="card">
-                <h3>
-                    <span>⚾ 3자리 숫자야구</span>
-                    <button class="btn btn-sm btn-outline" onclick="initBaseball()">새 게임</button>
-                </h3>
-                <p style="font-size:0.88rem; color:var(--muted); margin-bottom:8px;">0~9 사이의 중복 없는 3자리 숫자를 맞춰보세요.</p>
-                <div style="display:flex; gap:8px;">
-                    <input type="text" id="bb-input" maxlength="3" placeholder="예: 381" style="margin:0;">
-                    <button class="btn" style="white-space:nowrap;" onclick="guessBaseball()">던지기</button>
-                </div>
-                <div id="bb-log" class="result-box" style="max-height:180px; overflow-y:auto; font-size:0.9rem;">
-                    새 게임이 준비되었습니다. 숫자를 입력하세요!
-                </div>
-            </section>
+            <div class="game-selector-grid" id="gameSelectorGrid">
+                <button type="button" class="game-tab-btn active" data-game="reflex">
+                    <span class="game-tab-title">⚡ 1. 공강 반응속도 테스트</span>
+                    <span class="game-tab-desc">신호가 바뀌는 순간 빠르게 클릭!</span>
+                </button>
+                <button type="button" class="game-tab-btn" data-game="g2048">
+                    <span class="game-tab-title">🧩 2. 캠퍼스 2048</span>
+                    <span class="game-tab-desc">방향키/버튼으로 같은 숫자 합치기</span>
+                </button>
+                <button type="button" class="game-tab-btn" data-game="memory">
+                    <span class="game-tab-title">🃏 3. 기억력 카드 짝맞추기</span>
+                    <span class="game-tab-desc">8쌍 아이콘을 가장 적은 시도로 매칭</span>
+                </button>
+                <button type="button" class="game-tab-btn" data-game="mole">
+                    <span class="game-tab-title">🔨 4. 튀어나오는 버그 잡기</span>
+                    <span class="game-tab-desc">30초 동안 버그(🐛)를 빠르게 클릭!</span>
+                </button>
+                <button type="button" class="game-tab-btn" data-game="bulls">
+                    <span class="game-tab-title">🔢 5. 숫자야구 (3자리)</span>
+                    <span class="game-tab-desc">스트라이크·볼 힌트로 정답 추리</span>
+                </button>
+                <button type="button" class="game-tab-btn" data-game="dodge">
+                    <span class="game-tab-title">🏃 6. 과제 폭탄 피하기</span>
+                    <span class="game-tab-desc">좌우 이동으로 떨어지는 과제 피하기</span>
+                </button>
+            </div>
+        </section>
 
-            <!-- 2. 반응속도 테스트 -->
-            <section class="card">
-                <h3>
-                    <span>⚡ 반응속도 테스트</span>
-                    <span class="pill-badge pill-mint">순발력</span>
-                </h3>
-                <p style="font-size:0.88rem; color:var(--muted);">패드가 <strong>초록색</strong>으로 변하는 순간 최대한 빠르게 클릭하세요!</p>
-                <div id="reaction-pad" onclick="handleReactionClick()">클릭하여 테스트 시작</div>
-                <div id="reaction-result" class="result-box">최고 기록: <strong id="best-ms-display">기록 없음</strong></div>
-            </section>
-
-            <!-- 3. 가위바위보 대결 -->
-            <section class="card">
-                <h3>
-                    <span>✊✌️✋ 가위바위보 대결</span>
-                    <span class="pill-badge pill-pink">AI 대전</span>
-                </h3>
-                <p style="font-size:0.88rem; color:var(--muted); margin-bottom:12px;">AI와의 심리전! 버튼을 눌러 승부를 겨루세요.</p>
-                <div style="display:flex; gap:8px;">
-                    <button class="btn" style="flex:1;" onclick="playRPS('가위')">✌️ 가위</button>
-                    <button class="btn" style="flex:1;" onclick="playRPS('바위')">✊ 바위</button>
-                    <button class="btn" style="flex:1;" onclick="playRPS('보')">✋ 보</button>
+        <section class="game-stage-card">
+            <!-- 1. 반응속도 테스트 -->
+            <div class="game-panel active" id="panel-reflex">
+                <div class="game-hud">
+                    <div class="game-stat-group">
+                        <span>최고 기록: <strong id="reflexBest">-</strong></span>
+                        <span>최근 기록: <strong id="reflexLast">-</strong></span>
+                    </div>
+                    <button type="button" class="btn btn-sm" id="reflexResetBtn">기록 초기화</button>
                 </div>
-                <div id="rps-result" class="result-box">버튼을 선택하면 AI와 즉시 대결합니다.</div>
-            </section>
-        </div>
+                <div id="reflexZone" style="cursor:pointer; user-select:none; border-radius:18px; padding:48px 20px; text-align:center; background:linear-gradient(135deg,#eef2ff 0%,#fce7f3 100%); border:2px dashed #818cf8;">
+                    <div id="reflexTitle" style="font-size:1.4rem; font-weight:800; color:#312e81;">클릭해서 시작하세요</div>
+                    <p id="reflexSub" style="color:#475569; margin-top:8px;">초록색 신호(🟢 지금 클릭!)가 뜨면 바로 누르세요.</p>
+                </div>
+            </div>
+
+            <!-- 2. 캠퍼스 2048 -->
+            <div class="game-panel" id="panel-g2048">
+                <div class="game-hud">
+                    <div class="game-stat-group">
+                        <span>점수: <strong id="g2048Score">0</strong></span>
+                        <span>최고점: <strong id="g2048Best">0</strong></span>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-accent" id="g2048NewBtn">새 게임</button>
+                </div>
+                <div id="board2048" class="board-2048"></div>
+                <div class="touch-pad-row">
+                    <button type="button" class="btn btn-sm btn-outline" data-dir2048="up">▲ 위</button>
+                    <button type="button" class="btn btn-sm btn-outline" data-dir2048="left">◀ 좌</button>
+                    <button type="button" class="btn btn-sm btn-outline" data-dir2048="down">▼ 아래</button>
+                    <button type="button" class="btn btn-sm btn-outline" data-dir2048="right">▶ 우</button>
+                </div>
+            </div>
+
+            <!-- 3. 기억력 카드 짝맞추기 -->
+            <div class="game-panel" id="panel-memory">
+                <div class="game-hud">
+                    <div class="game-stat-group">
+                        <span>시도 횟수: <strong id="memoryMoves">0</strong></span>
+                        <span>맞춘 쌍: <strong id="memoryMatched">0 / 8</strong></span>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-accent" id="memoryRestartBtn">다시 섞기</button>
+                </div>
+                <div id="memoryGrid" class="memory-grid"></div>
+            </div>
+
+            <!-- 4. 튀어나오는 버그 잡기 -->
+            <div class="game-panel" id="panel-mole">
+                <div class="game-hud">
+                    <div class="game-stat-group">
+                        <span>남은 시간: <strong id="moleTime">30</strong>초</span>
+                        <span>점수: <strong id="moleScore">0</strong></span>
+                        <span>최고점: <strong id="moleBest">0</strong></span>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-accent" id="moleStartBtn">게임 시작</button>
+                </div>
+                <div id="moleGrid" class="mole-grid"></div>
+            </div>
+
+            <!-- 5. 숫자야구 -->
+            <div class="game-panel" id="panel-bulls">
+                <div class="game-hud">
+                    <div class="game-stat-group">
+                        <span>시도 횟수: <strong id="bullsTries">0</strong>회</span>
+                        <span id="bullsStatus" style="color:var(--primary-dark);">중복 없는 3자리 숫자를 입력하세요</span>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-outline" id="bullsResetBtn">새 문제</button>
+                </div>
+                <div style="display:flex; gap:8px; max-width:360px;">
+                    <input type="text" id="bullsInput" maxlength="3" placeholder="예: 123" style="margin:0;">
+                    <button type="button" class="btn btn-sm btn-accent" id="bullsSubmitBtn">확인</button>
+                </div>
+                <div id="bullsHistory" class="bulls-history"></div>
+            </div>
+
+            <!-- 6. 과제 폭탄 피하기 -->
+            <div class="game-panel" id="panel-dodge">
+                <div class="game-hud">
+                    <div class="game-stat-group">
+                        <span>생존 점수: <strong id="dodgeScore">0</strong></span>
+                        <span>최고 점수: <strong id="dodgeBest">0</strong></span>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-accent" id="dodgeStartBtn">게임 시작</button>
+                </div>
+                <div class="game-canvas-box">
+                    <canvas id="dodgeCanvas" class="cao-game-canvas" width="420" height="300"></canvas>
+                </div>
+                <div class="touch-pad-row">
+                    <button type="button" class="btn btn-sm btn-outline" id="dodgeLeftBtn">◀ 왼쪽 이동</button>
+                    <button type="button" class="btn btn-sm btn-outline" id="dodgeRightBtn">오른쪽 이동 ▶</button>
+                </div>
+            </div>
+        </section>
     </main>
 
     <footer id="app-footer"></footer>
 
     <script src="common.js"></script>
     <script>
-        renderLayout('games');
-
-        let bbAnswer = [];
-        let bbTries = 0;
-        let bbFinished = false;
-
-        function initBaseball() {
-            const digits = ['0','1','2','3','4','5','6','7','8','9'];
-            bbAnswer = [];
-            while (bbAnswer.length < 3) {
-                const idx = Math.floor(Math.random() * digits.length);
-                bbAnswer.push(digits.splice(idx, 1)[0]);
-            }
-            bbTries = 0;
-            bbFinished = false;
-            document.getElementById('bb-input').value = '';
-            document.getElementById('bb-log').innerHTML = '⚾ 새 게임 시작! 중복 없는 3자리 숫자를 입력하세요.';
+        if (typeof renderLayout === 'function') {
+            renderLayout('games');
         }
 
-        function guessBaseball() {
-            if (bbFinished) {
-                alert('이미 정답을 맞췄습니다! [새 게임] 버튼을 눌러주세요.');
-                return;
+        // 탭 전환
+        const tabButtons = document.querySelectorAll('.game-tab-btn');
+        const gamePanels = document.querySelectorAll('.game-panel');
+        tabButtons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const target = btn.getAttribute('data-game');
+                tabButtons.forEach((b) => b.classList.remove('active'));
+                gamePanels.forEach((p) => p.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById(`panel-${target}`)?.classList.add('active');
+            });
+        });
+
+        /* 1. 반응속도 테스트 */
+        (function initReflex() {
+            const zone = document.getElementById('reflexZone');
+            const title = document.getElementById('reflexTitle');
+            const sub = document.getElementById('reflexSub');
+            const bestEl = document.getElementById('reflexBest');
+            const lastEl = document.getElementById('reflexLast');
+            const resetBtn = document.getElementById('reflexResetBtn');
+
+            let state = 'idle'; // idle | waiting | ready
+            let timerId = null;
+            let startTime = 0;
+            let bestMs = Number(localStorage.getItem('CAO_REFLEX_BEST') || 0) || null;
+
+            function renderStats(lastMs) {
+                bestEl.textContent = bestMs ? `${bestMs} ms` : '-';
+                lastEl.textContent = lastMs ? `${lastMs} ms` : '-';
             }
-            const val = document.getElementById('bb-input').value.trim();
-            if (!/^\d{3}$/.test(val) || new Set(val).size !== 3) {
-                alert('중복되지 않는 3자리 숫자를 입력하세요!');
-                return;
-            }
-            bbTries++;
-            let strike = 0, ball = 0;
-            for (let i = 0; i < 3; i++) {
-                if (val[i] === bbAnswer[i]) strike++;
-                else if (bbAnswer.includes(val[i])) ball++;
-            }
+            renderStats(null);
 
-            const logBox = document.getElementById('bb-log');
-            if (bbTries === 1) logBox.innerHTML = '';
-
-            if (strike === 3) {
-                bbFinished = true;
-                const state = getAppState();
-                state.gameStats.bbWins += 1;
-                saveAppState(state);
-                logBox.innerHTML = `<div style="color:#10b981; font-weight:bold;">🎉 [${bbTries}회] ${val} ➔ 홈런(3S)! 정답입니다!</div>` + logBox.innerHTML;
-                showToast('숫자야구 승리 기록이 저장되었습니다!');
-            } else {
-                const msg = (strike === 0 && ball === 0) ? 'OUT (일치 없음)' : `${strike}S ${ball}B`;
-                logBox.innerHTML = `<div>[${bbTries}회] <strong>${val}</strong> ➔ ${msg}</div>` + logBox.innerHTML;
-            }
-            document.getElementById('bb-input').value = '';
-        }
-
-        let rxState = 'idle';
-        let rxTimer = null;
-        let rxStartTime = 0;
-
-        function updateBestDisplay() {
-            const state = getAppState();
-            const best = state.gameStats.bestReaction;
-            document.getElementById('best-ms-display').textContent = best ? `${best} ms` : '기록 없음';
-        }
-
-        function handleReactionClick() {
-            const pad = document.getElementById('reaction-pad');
-            const res = document.getElementById('reaction-result');
-
-            if (rxState === 'idle') {
-                rxState = 'waiting';
-                pad.style.background = 'linear-gradient(135deg, #fb7185 0%, #f43f5e 100%)';
-                pad.textContent = '초록색으로 바뀔 때까지 기다리세요...';
-                const delay = 1500 + Math.random() * 2000;
-                rxTimer = setTimeout(() => {
-                    rxState = 'ready';
-                    rxStartTime = Date.now();
-                    pad.style.background = 'linear-gradient(135deg, #34d399 0%, #10b981 100%)';
-                    pad.textContent = '지금 클릭하세요!!';
-                }, delay);
-            } else if (rxState === 'waiting') {
-                clearTimeout(rxTimer);
-                rxState = 'idle';
-                pad.style.background = 'linear-gradient(135deg, #94a3b8 0%, #64748b 100%)';
-                pad.textContent = '너무 성급했어요! 다시 클릭하여 시작';
-                showToast('초록색으로 변한 뒤 클릭해야 합니다.');
-            } else if (rxState === 'ready') {
-                const elapsed = Date.now() - rxStartTime;
-                rxState = 'idle';
-                pad.style.background = 'linear-gradient(135deg, #818cf8 0%, #a78bfa 100%)';
-                pad.textContent = `${elapsed} ms! (다시 하려면 클릭)`;
-
-                const state = getAppState();
-                if (!state.gameStats.bestReaction || elapsed < state.gameStats.bestReaction) {
-                    state.gameStats.bestReaction = elapsed;
-                    saveAppState(state);
-                    showToast(`신기록 달성! ${elapsed} ms`);
+            zone.addEventListener('click', () => {
+                if (state === 'idle') {
+                    state = 'waiting';
+                    zone.style.background = '#fef3c7';
+                    zone.style.borderColor = '#f59e0b';
+                    title.textContent = '초록색 신호를 기다리세요...';
+                    sub.textContent = '아직 누르지 마세요!';
+                    const delay = 1200 + Math.random() * 2400;
+                    timerId = setTimeout(() => {
+                        state = 'ready';
+                        startTime = performance.now();
+                        zone.style.background = '#dcfce7';
+                        zone.style.borderColor = '#16a34a';
+                        title.textContent = '🟢 지금 클릭하세요!!';
+                        sub.textContent = '최대한 빠르게!';
+                    }, delay);
+                } else if (state === 'waiting') {
+                    clearTimeout(timerId);
+                    state = 'idle';
+                    zone.style.background = '#fee2e2';
+                    zone.style.borderColor = '#ef4444';
+                    title.textContent = '너무 일찍 눌렀어요!';
+                    sub.textContent = '다시 클릭해서 도전하세요.';
+                } else if (state === 'ready') {
+                    const elapsed = Math.round(performance.now() - startTime);
+                    state = 'idle';
+                    if (!bestMs || elapsed < bestMs) {
+                        bestMs = elapsed;
+                        localStorage.setItem('CAO_REFLEX_BEST', String(bestMs));
+                    }
+                    renderStats(elapsed);
+                    zone.style.background = 'linear-gradient(135deg,#eef2ff 0%,#fce7f3 100%)';
+                    zone.style.borderColor = '#818cf8';
+                    title.textContent = `${elapsed} ms 기록!`;
+                    sub.textContent = '다시 클릭하면 한 번 더 측정합니다.';
                 }
-                res.innerHTML = `이번 기록: <strong>${elapsed} ms</strong> | 최고 기록: <strong id="best-ms-display">${state.gameStats.bestReaction} ms</strong>`;
+            });
+
+            resetBtn.addEventListener('click', () => {
+                bestMs = null;
+                localStorage.removeItem('CAO_REFLEX_BEST');
+                renderStats(null);
+                if (typeof showToast === 'function') showToast('반응속도 최고 기록을 초기화했습니다.');
+            });
+        })();
+
+        /* 2. 캠퍼스 2048 */
+        (function init2048() {
+            const boardEl = document.getElementById('board2048');
+            const scoreEl = document.getElementById('g2048Score');
+            const bestEl = document.getElementById('g2048Best');
+            const newBtn = document.getElementById('g2048NewBtn');
+
+            let grid = [];
+            let score = 0;
+            let best = Number(localStorage.getItem('CAO_2048_BEST') || 0);
+            bestEl.textContent = String(best);
+
+            function spawnTile() {
+                const empty = [];
+                for (let r = 0; r < 4; r++) {
+                    for (let c = 0; c < 4; c++) {
+                        if (grid[r][c] === 0) empty.push([r, c]);
+                    }
+                }
+                if (empty.length === 0) return;
+                const [r, c] = empty[Math.floor(Math.random() * empty.length)];
+                grid[r][c] = Math.random() < 0.9 ? 2 : 4;
             }
-        }
 
-        function playRPS(userChoice) {
-            const choices = ['가위', '바위', '보'];
-            const aiChoice = choices[Math.floor(Math.random() * 3)];
-            const state = getAppState();
-
-            let outcome = '';
-            let color = '';
-            if (userChoice === aiChoice) {
-                outcome = '무승부!';
-                color = '#64748b';
-                state.gameStats.rpsDraw += 1;
-            } else if (
-                (userChoice === '가위' && aiChoice === '보') ||
-                (userChoice === '바위' && aiChoice === '가위') ||
-                (userChoice === '보' && aiChoice === '바위')
-            ) {
-                outcome = '승리했습니다! 🎉';
-                color = '#10b981';
-                state.gameStats.rpsWin += 1;
-            } else {
-                outcome = '패배했습니다 😅';
-                color = '#f43f5e';
-                state.gameStats.rpsLose += 1;
+            function resetGame() {
+                grid = Array.from({ length: 4 }, () => Array(4).fill(0));
+                score = 0;
+                scoreEl.textContent = '0';
+                spawnTile();
+                spawnTile();
+                renderBoard();
             }
-            saveAppState(state);
 
-            document.getElementById('rps-result').innerHTML = `
-                나: <strong>${userChoice}</strong> vs AI: <strong>${aiChoice}</strong><br>
-                결과: <strong style="color:${color}; font-size:1.05rem;">${outcome}</strong><br>
-                <span style="font-size:0.85rem; color:#64748b;">누적 전적: ${state.gameStats.rpsWin}승 ${state.gameStats.rpsDraw}무 ${state.gameStats.rpsLose}패</span>
-            `;
-        }
+            function renderBoard() {
+                boardEl.innerHTML = '';
+                for (let r = 0; r < 4; r++) {
+                    for (let c = 0; c < 4; c++) {
+                        const v = grid[r][c];
+                        const div = document.createElement('div');
+                        div.className = 'tile-2048';
+                        div.textContent = v === 0 ? '' : String(v);
+                        if (v >= 128) div.style.background = '#fce7f3';
+                        else if (v >= 16) div.style.background = '#ddd6fe';
+                        else if (v > 0) div.style.background = '#ffffff';
+                        boardEl.appendChild(div);
+                    }
+                }
+            }
 
-        initBaseball();
-        updateBestDisplay();
+            function slideRowLeft(row) {
+                const filtered = row.filter((n) => n !== 0);
+                const merged = [];
+                for (let i = 0; i < filtered.length; i++) {
+                    if (filtered[i] === filtered[i + 1]) {
+                        const sum = filtered[i] * 2;
+                        merged.push(sum);
+                        score += sum;
+                        i++;
+                    } else {
+                        merged.push(filtered[i]);
+                    }
+                }
+                while (merged.length < 4) merged.push(0);
+                return merged;
+            }
+
+            function rotateGridCW(matrix) {
+                return matrix[0].map((_, colIdx) => matrix.map((row) => row[colIdx]).reverse());
+            }
+
+            function move(dir) {
+                if (!document.getElementById('panel-g2048').classList.contains('active')) return;
+                const prevJson = JSON.stringify(grid);
+                let working = grid.map((r) => [...r]);
+
+                const rotations = { left: 0, down: 1, right: 2, up: 3 }[dir] ?? 0;
+                for (let i = 0; i < rotations; i++) working = rotateGridCW(working);
+                working = working.map(slideRowLeft);
+                for (let i = 0; i < (4 - rotations) % 4; i++) working = rotateGridCW(working);
+
+                if (JSON.stringify(working) !== prevJson) {
+                    grid = working;
+                    spawnTile();
+                    scoreEl.textContent = String(score);
+                    if (score > best) {
+                        best = score;
+                        localStorage.setItem('CAO_2048_BEST', String(best));
+                        bestEl.textContent = String(best);
+                    }
+                    renderBoard();
+                }
+            }
+
+            document.querySelectorAll('[data-dir2048]').forEach((btn) => {
+                btn.addEventListener('click', () => move(btn.getAttribute('data-dir2048')));
+            });
+            window.addEventListener('keydown', (e) => {
+                const map = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down' };
+                if (map[e.key]) {
+                    e.preventDefault();
+                    move(map[e.key]);
+                }
+            });
+            newBtn.addEventListener('click', resetGame);
+            resetGame();
+        })();
+
+        /* 3. 기억력 카드 짝맞추기 */
+        (function initMemory() {
+            const gridEl = document.getElementById('memoryGrid');
+            const movesEl = document.getElementById('memoryMoves');
+            const matchedEl = document.getElementById('memoryMatched');
+            const restartBtn = document.getElementById('memoryRestartBtn');
+
+            const symbols = ['☕', '📚', '🎧', '🎮', '🍕', '💻', '🎒', '🌟'];
+            let cards = [];
+            let flipped = [];
+            let matchedCount = 0;
+            let moves = 0;
+            let lock = false;
+
+            function setupCards() {
+                const deck = [...symbols, ...symbols]
+                    .sort(() => Math.random() - 0.5)
+                    .map((sym, idx) => ({ id: idx, sym, revealed: false, matched: false }));
+                cards = deck;
+                flipped = [];
+                matchedCount = 0;
+                moves = 0;
+                lock = false;
+                movesEl.textContent = '0';
+                matchedEl.textContent = '0 / 8';
+                render();
+            }
+
+            function render() {
+                gridEl.innerHTML = '';
+                cards.forEach((card) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'memory-card-btn' + (card.revealed ? ' revealed' : '') + (card.matched ? ' matched' : '');
+                    btn.textContent = card.revealed || card.matched ? card.sym : '?';
+                    btn.addEventListener('click', () => onCardClick(card));
+                    gridEl.appendChild(btn);
+                });
+            }
+
+            function onCardClick(card) {
+                if (lock || card.revealed || card.matched) return;
+                card.revealed = true;
+                flipped.push(card);
+                render();
+
+                if (flipped.length === 2) {
+                    moves++;
+                    movesEl.textContent = String(moves);
+                    const [a, b] = flipped;
+                    if (a.sym === b.sym) {
+                        a.matched = true;
+                        b.matched = true;
+                        matchedCount++;
+                        matchedEl.textContent = `${matchedCount} / 8`;
+                        flipped = [];
+                        render();
+                        if (matchedCount === 8 && typeof showToast === 'function') {
+                            showToast(`축하합니다! ${moves}번 만에 모두 맞췄어요!`);
+                        }
+                    } else {
+                        lock = true;
+                        setTimeout(() => {
+                            a.revealed = false;
+                            b.revealed = false;
+                            flipped = [];
+                            lock = false;
+                            render();
+                        }, 650);
+                    }
+                }
+            }
+
+            restartBtn.addEventListener('click', setupCards);
+            setupCards();
+        })();
+
+        /* 4. 튀어나오는 버그 잡기 */
+        (function initMole() {
+            const gridEl = document.getElementById('moleGrid');
+            const timeEl = document.getElementById('moleTime');
+            const scoreEl = document.getElementById('moleScore');
+            const bestEl = document.getElementById('moleBest');
+            const startBtn = document.getElementById('moleStartBtn');
+
+            let activeIdx = -1;
+            let score = 0;
+            let timeLeft = 30;
+            let running = false;
+            let best = Number(localStorage.getItem('CAO_MOLE_BEST') || 0);
+            let spawnTimer = null;
+            let countTimer = null;
+
+            bestEl.textContent = String(best);
+
+            function buildHoles() {
+                gridEl.innerHTML = '';
+                for (let i = 0; i < 9; i++) {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'mole-hole-btn';
+                    btn.textContent = i === activeIdx ? '🐛' : '🕳️';
+                    if (i === activeIdx) btn.classList.add('active-mole');
+                    btn.addEventListener('click', () => {
+                        if (!running) return;
+                        if (i === activeIdx) {
+                            score += 10;
+                            scoreEl.textContent = String(score);
+                            activeIdx = -1;
+                            buildHoles();
+                        }
+                    });
+                    gridEl.appendChild(btn);
+                }
+            }
+
+            function startGame() {
+                clearInterval(spawnTimer);
+                clearInterval(countTimer);
+                score = 0;
+                timeLeft = 30;
+                running = true;
+                scoreEl.textContent = '0';
+                timeEl.textContent = '30';
+                activeIdx = Math.floor(Math.random() * 9);
+                buildHoles();
+
+                spawnTimer = setInterval(() => {
+                    activeIdx = Math.floor(Math.random() * 9);
+                    buildHoles();
+                }, 700);
+
+                countTimer = setInterval(() => {
+                    timeLeft--;
+                    timeEl.textContent = String(timeLeft);
+                    if (timeLeft <= 0) {
+                        clearInterval(spawnTimer);
+                        clearInterval(countTimer);
+                        running = false;
+                        activeIdx = -1;
+                        buildHoles();
+                        if (score > best) {
+                            best = score;
+                            localStorage.setItem('CAO_MOLE_BEST', String(best));
+                            bestEl.textContent = String(best);
+                        }
+                        if (typeof showToast === 'function') showToast(`게임 종료! 최종 점수: ${score}점`);
+                    }
+                }, 1000);
+            }
+
+            startBtn.addEventListener('click', startGame);
+            buildHoles();
+        })();
+
+        /* 5. 숫자야구 */
+        (function initBulls() {
+            const inputEl = document.getElementById('bullsInput');
+            const submitBtn = document.getElementById('bullsSubmitBtn');
+            const resetBtn = document.getElementById('bullsResetBtn');
+            const triesEl = document.getElementById('bullsTries');
+            const statusEl = document.getElementById('bullsStatus');
+            const historyEl = document.getElementById('bullsHistory');
+
+            let secret = '';
+            let tries = 0;
+
+            function generateSecret() {
+                const digits = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
+                let picked = '';
+                while (picked.length < 3) {
+                    const idx = Math.floor(Math.random() * digits.length);
+                    picked += digits.splice(idx, 1)[0];
+                }
+                secret = picked;
+                tries = 0;
+                triesEl.textContent = '0';
+                statusEl.textContent = '중복 없는 3자리 숫자를 입력하세요';
+                historyEl.innerHTML = '';
+                inputEl.value = '';
+            }
+
+            function checkGuess() {
+                const val = inputEl.value.trim();
+                if (!/^\d{3}$/.test(val) || new Set(val.split('')).size !== 3) {
+                    statusEl.textContent = '서로 다른 숫자 3자리를 입력해주세요!';
+                    return;
+                }
+                tries++;
+                triesEl.textContent = String(tries);
+
+                let strikes = 0;
+                let balls = 0;
+                for (let i = 0; i < 3; i++) {
+                    if (val[i] === secret[i]) strikes++;
+                    else if (secret.includes(val[i])) balls++;
+                }
+
+                const row = document.createElement('div');
+                row.className = 'bulls-item';
+                row.innerHTML = `<strong>${val}</strong><span>${strikes} 스트라이크 · ${balls} 볼</span>`;
+                historyEl.prepend(row);
+                inputEl.value = '';
+
+                if (strikes === 3) {
+                    statusEl.textContent = `🎉 정답입니다! (${tries}회 만에 성공)`;
+                    if (typeof showToast === 'function') showToast(`숫자야구 정답! (${tries}회 시도)`);
+                } else {
+                    statusEl.textContent = `${strikes}S ${balls}B — 다시 추리해보세요!`;
+                }
+            }
+
+            submitBtn.addEventListener('click', checkGuess);
+            inputEl.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') checkGuess();
+            });
+            resetBtn.addEventListener('click', generateSecret);
+            generateSecret();
+        })();
+
+        /* 6. 과제 폭탄 피하기 */
+        (function initDodge() {
+            const canvas = document.getElementById('dodgeCanvas');
+            const ctx = canvas.getContext('2d');
+            const scoreEl = document.getElementById('dodgeScore');
+            const bestEl = document.getElementById('dodgeBest');
+            const startBtn = document.getElementById('dodgeStartBtn');
+            const leftBtn = document.getElementById('dodgeLeftBtn');
+            const rightBtn = document.getElementById('dodgeRightBtn');
+
+            let best = Number(localStorage.getItem('CAO_DODGE_BEST') || 0);
+            bestEl.textContent = String(best);
+
+            let playerX = canvas.width / 2 - 20;
+            const playerW = 40;
+            const playerH = 18;
+            let keys = { left: false, right: false };
+            let items = [];
+            let score = 0;
+            let running = false;
+            let rafId = null;
+            let frameCount = 0;
+
+            function drawIdle() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = '#818cf8';
+                ctx.fillRect(playerX, canvas.height - 32, playerW, playerH);
+                ctx.fillStyle = '#475569';
+                ctx.font = 'bold 14px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('시작 버튼을 누르거나 ← → 키로 이동하세요', canvas.width / 2, canvas.height / 2);
+            }
+
+            function loop() {
+                if (!running) return;
+                frameCount++;
+                if (keys.left) playerX = Math.max(8, playerX - 5);
+                if (keys.right) playerX = Math.min(canvas.width - playerW - 8, playerX + 5);
+
+                if (frameCount % 26 === 0) {
+                    items.push({
+                        x: 16 + Math.random() * (canvas.width - 36),
+                        y: -16,
+                        size: 20,
+                        speed: 2.5 + Math.min(4.5, score * 0.05)
+                    });
+                }
+
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = '#818cf8';
+                ctx.fillRect(playerX, canvas.height - 32, playerW, playerH);
+
+                for (let i = items.length - 1; i >= 0; i--) {
+                    const it = items[i];
+                    it.y += it.speed;
+                    ctx.fillStyle = '#f43f5e';
+                    ctx.beginPath();
+                    ctx.arc(it.x, it.y, it.size / 2, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    const hitX = it.x + it.size / 2 > playerX && it.x - it.size / 2 < playerX + playerW;
+                    const hitY = it.y + it.size / 2 > canvas.height - 32 && it.y - it.size / 2 < canvas.height - 32 + playerH;
+                    if (hitX && hitY) {
+                        running = false;
+                        cancelAnimationFrame(rafId);
+                        if (score > best) {
+                            best = score;
+                            localStorage.setItem('CAO_DODGE_BEST', String(best));
+                            bestEl.textContent = String(best);
+                        }
+                        ctx.fillStyle = 'rgba(15, 23, 42, 0.72)';
+                        ctx.fillRect(0, 0, canvas.width, canvas.height);
+                        ctx.fillStyle = '#ffffff';
+                        ctx.font = 'bold 18px sans-serif';
+                        ctx.textAlign = 'center';
+                        ctx.fillText(`과제 충돌! 점수: ${score}`, canvas.width / 2, canvas.height / 2);
+                        return;
+                    }
+
+                    if (it.y > canvas.height + 20) {
+                        items.splice(i, 1);
+                        score += 10;
+                        scoreEl.textContent = String(score);
+                    }
+                }
+
+                rafId = requestAnimationFrame(loop);
+            }
+
+            startBtn.addEventListener('click', () => {
+                cancelAnimationFrame(rafId);
+                items = [];
+                score = 0;
+                frameCount = 0;
+                playerX = canvas.width / 2 - 20;
+                scoreEl.textContent = '0';
+                running = true;
+                loop();
+            });
+
+            window.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowLeft') keys.left = true;
+                if (e.key === 'ArrowRight') keys.right = true;
+            });
+            window.addEventListener('keyup', (e) => {
+                if (e.key === 'ArrowLeft') keys.left = false;
+                if (e.key === 'ArrowRight') keys.right = false;
+            });
+
+            leftBtn.addEventListener('mousedown', () => (keys.left = true));
+            leftBtn.addEventListener('mouseup', () => (keys.left = false));
+            leftBtn.addEventListener('mouseleave', () => (keys.left = false));
+            rightBtn.addEventListener('mousedown', () => (keys.right = true));
+            rightBtn.addEventListener('mouseup', () => (keys.right = false));
+            rightBtn.addEventListener('mouseleave', () => (keys.right = false));
+
+            drawIdle();
+        })();
     </script>
 </body>
 </html>
