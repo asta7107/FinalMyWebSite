@@ -16,21 +16,24 @@
         </div>
 
         <div class="grid-2">
-            <!-- 1. 회원 프로필 요약 -->
             <section class="card">
-                <h3>🎓 내 대학생 프로필</h3>
+                <h3>
+                    <span>🎓 내 대학생 프로필</span>
+                    <span class="pill-badge pill-lavender" id="member-status-pill">재학생 인증</span>
+                </h3>
                 <div id="profile-box" class="result-box"></div>
             </section>
 
-            <!-- 2. 미니게임 누적 전적 -->
             <section class="card">
-                <h3>🏆 미니게임 누적 전적</h3>
+                <h3>
+                    <span>🏆 미니게임 누적 전적</span>
+                    <span class="pill-badge pill-mint">시즌 기록</span>
+                </h3>
                 <div id="game-stats-box" class="result-box"></div>
             </section>
         </div>
 
         <div class="grid-2">
-            <!-- 3. 스마트 더치페이 정산 내역 -->
             <section class="card">
                 <h3>
                     <span>💸 내 더치페이 정산 기록</span>
@@ -39,9 +42,11 @@
                 <div id="dutch-history-list" style="max-height:260px; overflow-y:auto;"></div>
             </section>
 
-            <!-- 4. 즐겨찾기 맛집 리스트 -->
             <section class="card">
-                <h3>❤️ 즐겨찾기 등록한 캠퍼스 맛집</h3>
+                <h3>
+                    <span>❤️ 즐겨찾기 등록한 캠퍼스 맛집</span>
+                    <span class="pill-badge pill-pink">찜 목록</span>
+                </h3>
                 <div id="fav-food-list" style="max-height:260px; overflow-y:auto;"></div>
             </section>
         </div>
@@ -55,27 +60,36 @@
 
         function renderMyPage() {
             const state = getAppState();
-
-            // 1. 프로필
             const pBox = document.getElementById('profile-box');
+            const statusPill = document.getElementById('member-status-pill');
+
             if (state.user) {
+                if (statusPill) {
+                    statusPill.className = 'pill-badge pill-mint';
+                    statusPill.textContent = '✓ 재학생 연동됨';
+                }
                 pBox.innerHTML = `
                     <p><strong>닉네임:</strong> ${state.user.nickname} (${state.user.studentId})</p>
                     <p><strong>학교 이메일:</strong> ${state.user.email}</p>
-                    <p><strong>선호 카테고리:</strong> ${state.user.favCategory || '전체'}</p>
-                    <div style="margin-top:10px;">
+                    <p><strong>선호 카테고리:</strong> <span class="pill-badge pill-lavender">${state.user.favCategory || '전체'}</span></p>
+                    <div style="margin-top:12px;">
                         <button class="btn btn-sm btn-outline" onclick="logoutUser()">로그아웃</button>
                     </div>
                 `;
             } else {
+                if (statusPill) {
+                    statusPill.className = 'pill-badge pill-peach';
+                    statusPill.textContent = '게스트 모드';
+                }
                 pBox.innerHTML = `
-                    <p style="color:#64748b; margin-bottom:10px;">현재 <strong>비회원(게스트)</strong> 모드로 이용 중입니다. 로그인하시면 학번 프로필이 연동됩니다.</p>
-                    <a href="login.html" class="btn btn-sm">로그인 하기</a>
-                    <a href="signup.html" class="btn btn-sm btn-accent">대학생 회원가입</a>
+                    <p style="color:#64748b; margin-bottom:12px;">현재 <strong>비회원(게스트)</strong> 모드로 이용 중입니다. 로그인하시면 학번 프로필이 연동됩니다.</p>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <a href="login.html" class="btn btn-sm">로그인 하기</a>
+                        <a href="signup.html" class="btn btn-sm btn-accent">대학생 회원가입</a>
+                    </div>
                 `;
             }
 
-            // 2. 게임 전적
             const g = state.gameStats;
             document.getElementById('game-stats-box').innerHTML = `
                 <p>✊✌️✋ <strong>가위바위보 전적:</strong> ${g.rpsWin}승 ${g.rpsDraw}무 ${g.rpsLose}패</p>
@@ -83,20 +97,18 @@
                 <p>⚡ <strong>반응속도 최고 기록:</strong> ${g.bestReaction ? g.bestReaction + ' ms' : '아직 기록이 없습니다.'}</p>
             `;
 
-            // 3. 정산 내역
             const dList = document.getElementById('dutch-history-list');
             if (state.dutchHistory.length === 0) {
                 dList.innerHTML = `<div class="result-box">저장된 정산 내역이 없습니다. <a href="tools.html">정산 툴에서 계산해보세요!</a></div>`;
             } else {
                 dList.innerHTML = state.dutchHistory.map(item => `
                     <div class="result-box" style="margin-bottom:8px;">
-                        <strong>${item.title}</strong> <span style="font-size:0.82rem; color:#64748b;">(${item.date})</span><br>
-                        총 ${item.total.toLocaleString()}원 / ${item.count}명 ➔ <strong style="color:#1e3a8a;">1인당 ${item.perPerson.toLocaleString()}원</strong>
+                        <strong>${item.title}</strong> <span class="pill-badge pill-sky">${item.date}</span><br>
+                        총 ${item.total.toLocaleString()}원 / ${item.count}명 ➔ <strong style="color:#4f46e5;">1인당 ${item.perPerson.toLocaleString()}원</strong>
                     </div>
                 `).join('');
             }
 
-            // 4. 즐겨찾기 맛집
             const fList = document.getElementById('fav-food-list');
             if (state.favFoods.length === 0) {
                 fList.innerHTML = `<div class="result-box">즐겨찾기한 맛집이 없습니다. <a href="food.html">맛집 피드 보러가기</a></div>`;

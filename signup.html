@@ -10,9 +10,10 @@
     <header id="app-header"></header>
 
     <main style="display:flex; justify-content:center; align-items:center;">
-        <div class="card" style="width:100%; max-width:460px; padding:2rem;">
+        <div class="card" style="width:100%; max-width:470px; padding:2.2rem;">
             <div style="text-align:center; margin-bottom:1.5rem;">
-                <h2 style="color:var(--primary); font-size:1.6rem;">📝 대학생 회원가입</h2>
+                <span class="pill-badge pill-pink" style="margin-bottom:8px;">STUDENT VERIFICATION</span>
+                <h2 style="color:var(--text-strong); font-size:1.6rem; font-weight:800;">📝 대학생 회원가입</h2>
                 <p style="color:var(--muted); font-size:0.92rem; margin-top:4px;">재학생 인증(@ac.kr) 후 정산 기록과 게임 전적을 저장하세요.</p>
             </div>
 
@@ -23,7 +24,7 @@
                 <label for="su-pw">비밀번호</label>
                 <input type="password" id="su-pw" placeholder="8자 이상 비밀번호 입력" required>
 
-                <div class="grid-2" style="gap:10px; margin-bottom:0;">
+                <div class="grid-2" style="gap:10px; margin-bottom:0; grid-template-columns: 1fr 1fr;">
                     <div>
                         <label for="su-id">학번</label>
                         <input type="text" id="su-id" placeholder="예: 23학번" required>
@@ -45,7 +46,7 @@
             </form>
 
             <p style="text-align:center; margin-top:1.2rem; font-size:0.9rem; color:var(--muted);">
-                이미 계정이 있으신가요? <a href="login.html" style="color:var(--primary-light); font-weight:bold;">로그인 화면으로</a>
+                이미 계정이 있으신가요? <a href="login.html" style="color:var(--primary-dark); font-weight:bold;">로그인 화면으로</a>
             </p>
         </div>
     </main>
@@ -62,7 +63,6 @@
         const AUTH_LOGS_KEY = 'cao_auth_records';
         const CURRENT_USER_KEY = 'cao_current_user';
 
-        // 로그인 화면에서 계정이 없어 넘어온 경우 이메일 자동 채움
         (function prefillEmailFromQuery() {
             const params = new URLSearchParams(window.location.search);
             const emailParam = params.get('email');

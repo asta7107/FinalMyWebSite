@@ -6,40 +6,41 @@
     <title>CAO - Campus All In One | 홈 브리핑</title>
     <link rel="stylesheet" href="common.css">
     <style>
-        /* 우측 세로 빠른 이동 아이콘 독(Dock) */
+        /* 우측 세로 빠른 이동 아이콘 독(Dock) - 파스텔 톤 */
         .quick-icon-dock {
             position: fixed;
             right: 22px;
             top: 50%;
             transform: translateY(-50%);
             z-index: 250;
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 16px;
-            padding: 8px 6px;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(14px);
+            border: 1px solid #ddd6fe;
+            border-radius: 999px;
+            padding: 10px 7px;
             display: flex;
             flex-direction: column;
             align-items: center;
             gap: 6px;
-            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+            box-shadow: 0 10px 28px rgba(99, 102, 241, 0.14);
         }
 
         .quick-dock-item {
             position: relative;
-            width: 44px;
-            height: 44px;
-            border-radius: 11px;
+            width: 42px;
+            height: 42px;
+            border-radius: 999px;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #1e293b;
+            color: #475569;
             text-decoration: none;
             transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
         }
 
         .quick-dock-item svg {
-            width: 24px;
-            height: 24px;
+            width: 22px;
+            height: 22px;
             stroke: currentColor;
             fill: none;
             stroke-width: 1.9;
@@ -49,8 +50,8 @@
 
         .quick-dock-item:hover,
         .quick-dock-item.active {
-            background: #eff6ff;
-            color: var(--primary);
+            background: linear-gradient(135deg, #e0e7ff 0%, #fce7f3 100%);
+            color: #4f46e5;
             transform: translateX(-2px);
         }
 
@@ -60,16 +61,16 @@
             right: 54px;
             top: 50%;
             transform: translateY(-50%) translateX(4px);
-            background: #0f172a;
+            background: #312e81;
             color: #ffffff;
             font-size: 0.78rem;
-            font-weight: 600;
+            font-weight: 700;
             white-space: nowrap;
-            padding: 5px 10px;
-            border-radius: 7px;
+            padding: 5px 12px;
+            border-radius: 999px;
             opacity: 0;
             pointer-events: none;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            box-shadow: 0 4px 12px rgba(49, 46, 129, 0.2);
             transition: opacity 0.18s ease, transform 0.18s ease;
         }
 
@@ -79,13 +80,13 @@
         }
 
         .quick-dock-divider {
-            width: 26px;
+            width: 24px;
             height: 1px;
-            background: #e2e8f0;
+            background: #e0e7ff;
             margin: 2px 0;
         }
 
-        @media (max-width: 900px) {
+        @media (max-width: 960px) {
             .quick-icon-dock {
                 top: auto;
                 bottom: 14px;
@@ -93,19 +94,13 @@
                 right: auto;
                 transform: translateX(-50%);
                 flex-direction: row;
-                padding: 6px 10px;
-                border-radius: 14px;
+                padding: 6px 12px;
             }
 
             .quick-dock-divider {
                 width: 1px;
-                height: 24px;
+                height: 22px;
                 margin: 0 2px;
-            }
-
-            .quick-dock-item {
-                width: 40px;
-                height: 40px;
             }
 
             .quick-dock-item::before {
@@ -115,22 +110,7 @@
     </style>
 </head>
 <body>
-    <header id="app-header">
-        <a href="index.html" class="logo">🎓 CAO <span>Campus All In One</span></a>
-        <nav>
-            <a href="index.html" class="active">1. 홈 / 브리핑</a>
-            <a href="tools.html">2. 펀 &amp; 정산 툴</a>
-            <a href="games.html">3. 미니게임 존</a>
-            <a href="food.html">4. 캠퍼스 맛집 &amp; 리뷰</a>
-            <a href="mypage.html">5. 마이페이지</a>
-            <a href="cs.html">6. 고객센터</a>
-            <a href="subscribe.html">7. 멤버십 구독</a>
-        </nav>
-        <div class="auth-area">
-            <a href="login.html" class="auth-btn">로그인</a>
-            <a href="signup.html" class="auth-btn accent">회원가입</a>
-        </div>
-    </header>
+    <header id="app-header"></header>
 
     <!-- 메인화면 빠른 이동 세로 아이콘 바 -->
     <aside class="quick-icon-dock" aria-label="메인화면 빠른 이동 아이콘">
@@ -142,7 +122,6 @@
         </a>
         <div class="quick-dock-divider"></div>
 
-        <!-- 1번째 이미지 스타일: 맛집 리뷰 아이콘 -->
         <a href="food.html" class="quick-dock-item" data-tooltip="캠퍼스 맛집 &amp; 리뷰">
             <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M3 9l1.5-5h11L17 9"></path>
@@ -155,7 +134,6 @@
             </svg>
         </a>
 
-        <!-- 2번째 이미지 스타일: 게임 컨트롤러 액션 아이콘 -->
         <a href="games.html" class="quick-dock-item" data-tooltip="미니게임 존">
             <svg viewBox="0 0 24 24" aria-hidden="true">
                 <line x1="12" y1="2.5" x2="12" y2="5"></line>
@@ -170,7 +148,6 @@
             </svg>
         </a>
 
-        <!-- 3번째 이미지 스타일: 동전 교환 순환 아이콘 (펀 & 정산 툴) -->
         <a href="tools.html" class="quick-dock-item" data-tooltip="펀 &amp; 정산 툴">
             <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M4.5 11.5A7.5 7.5 0 0 1 16.5 5.8"></path>
@@ -184,7 +161,6 @@
 
         <div class="quick-dock-divider"></div>
 
-        <!-- 마이페이지 -->
         <a href="mypage.html" class="quick-dock-item" data-tooltip="마이페이지">
             <svg viewBox="0 0 24 24" aria-hidden="true">
                 <circle cx="12" cy="8.5" r="3.5"></circle>
@@ -194,7 +170,7 @@
     </aside>
 
     <main>
-        <!-- 학교 앞 인기 맛집 광고 배너 -->
+        <!-- 학교 앞 인기 맛집 파스텔 배너 -->
         <section class="food-ad-banner">
             <div class="food-ad-content">
                 <span class="ad-badge">🔥 이번 주 캠퍼스 핫플 추천</span>
@@ -202,7 +178,7 @@
                 <p>학우들의 영수증 한줄 리뷰로 검증된 캠퍼스 로컬 맛집 랭킹과 메뉴 랜덤 룰렛을 지금 바로 확인해보세요.</p>
                 <div style="display:flex; gap:10px; flex-wrap:wrap;">
                     <a href="food.html" class="btn btn-accent">🍜 캠퍼스 맛집 보러가기</a>
-                    <a href="tools.html" class="btn" style="background:rgba(255,255,255,0.2);">🎰 점심 메뉴 룰렛 돌리기</a>
+                    <a href="tools.html" class="btn btn-outline">🎰 점심 메뉴 룰렛 돌리기</a>
                 </div>
             </div>
         </section>
@@ -210,7 +186,10 @@
         <div class="grid-2">
             <!-- 1. 오늘의 캠퍼스 날씨 & 옷차림 -->
             <section class="card">
-                <h3>🌤️ 오늘의 캠퍼스 날씨 &amp; 옷차림</h3>
+                <h3>
+                    <span>🌤️ 오늘의 캠퍼스 날씨 &amp; 옷차림</span>
+                    <span class="pill-badge pill-sky" id="weather-pill">OOTD 추천</span>
+                </h3>
                 <label for="weather-select">현재 캠퍼스 날씨 상태 선택</label>
                 <select id="weather-select" onchange="updateWeather()">
                     <option value="sunny">☀️ 맑고 포근함 (18°C ~ 22°C)</option>
@@ -223,11 +202,14 @@
 
             <!-- 2. 실시간 공강 타임머신 -->
             <section class="card">
-                <h3>⏳ 실시간 공강 타임머신</h3>
-                <p style="font-size:0.92rem; color:var(--muted);">현재 시각: <strong id="current-time" style="color:var(--primary);">--:--:--</strong></p>
+                <h3>
+                    <span>⏳ 실시간 공강 타임머신</span>
+                    <span class="pill-badge pill-mint" id="timer-status-pill">공강 카운트다운</span>
+                </h3>
+                <p style="font-size:0.92rem; color:var(--muted);">현재 시각: <strong id="current-time" style="color:var(--primary-dark);">--:--:--</strong></p>
                 <label for="next-class-time" style="margin-top:10px;">다음 수업 시작 시간 설정</label>
                 <input type="time" id="next-class-time" value="15:00" onchange="updateTimer()">
-                <div id="timer-result" class="result-box" style="font-weight:bold; color:var(--primary);"></div>
+                <div id="timer-result" class="result-box" style="font-weight:700; color:var(--primary-dark);"></div>
             </section>
         </div>
 
@@ -238,18 +220,21 @@
                     <span>💬 오늘의 캠퍼스 명언</span>
                     <button class="btn btn-sm btn-outline" onclick="nextQuote()">다른 명언</button>
                 </h3>
-                <div id="quote-box" class="result-box" style="min-height:85px; display:flex; align-items:center; font-size:1rem; font-weight:500;"></div>
+                <div id="quote-box" class="result-box" style="min-height:85px; display:flex; align-items:center; font-size:1rem; font-weight:600;"></div>
             </section>
 
             <!-- 4. 4대 핵심 기능 퀵 런처 -->
             <section class="card">
-                <h3>🚀 퀵 런처 (자주 쓰는 기능 바로가기)</h3>
+                <h3>
+                    <span>🚀 퀵 런처 (자주 쓰는 기능)</span>
+                    <span class="pill-badge pill-lavender">바로가기</span>
+                </h3>
                 <p style="font-size:0.9rem; color:var(--muted); margin-bottom:12px;">필요한 캠퍼스 유틸리티 페이지로 즉시 이동합니다.</p>
                 <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
                     <a href="tools.html#dutch" class="btn">💰 스마트 더치페이</a>
                     <a href="tools.html#ladder" class="btn btn-accent">🪜 벌칙 사다리타기</a>
-                    <a href="games.html" class="btn" style="background:#0f172a;">⚾ 공강 미니게임 존</a>
-                    <a href="food.html" class="btn" style="background:#16a34a;">🍜 학교 앞 맛집 피드</a>
+                    <a href="games.html" class="btn btn-outline">⚾ 공강 미니게임 존</a>
+                    <a href="food.html" class="btn btn-outline">🍜 학교 앞 맛집 피드</a>
                 </div>
             </section>
         </div>
@@ -259,37 +244,39 @@
 
     <script src="common.js"></script>
     <script>
-        function ensureSubscribeNavOnce() {
-            const headerNav = document.querySelector('#app-header nav');
-            if (!headerNav) return;
-
-            // subscribe.html 링크가 여러 개 생겼다면 모두 제거 후 딱 1개만 추가
-            const existingSubLinks = headerNav.querySelectorAll('a[href="subscribe.html"]');
-            existingSubLinks.forEach((el) => el.remove());
-
-            const subLink = document.createElement('a');
-            subLink.href = 'subscribe.html';
-            subLink.textContent = '7. 멤버십 구독';
-            headerNav.appendChild(subLink);
-        }
-
         if (typeof renderLayout === 'function') {
             renderLayout('index');
         }
-        ensureSubscribeNavOnce();
 
         const weatherGuides = {
-            sunny: '👕 추천 코디: 얇은 셔츠나 맨투맨에 슬랙스/데님 조합이 딱 좋아요! 낮에는 햇살이 따뜻하니 가벼운 겉옷을 챙기세요.',
-            cloudy: '🧥 추천 코디: 일교차가 큰 날씨입니다. 니트나 후드티 위에 가디건이나 바람막이 자켓을 걸치는 것을 추천합니다.',
-            rain: '☔ 추천 코디: 우산 필수! 젖기 쉬운 긴 바지보다는 조거 팬츠나 어두운 톤 하의에 방수 아우터를 추천합니다.',
-            cold: '🧣 추천 코디: 체감온도가 매우 낮습니다. 히트텍 이너에 두꺼운 패딩이나 울 코트, 목도리로 보온에 신경 쓰세요!'
+            sunny: {
+                pill: '☀️ 맑음 · 18~22°C',
+                text: '👕 추천 코디: 얇은 셔츠나 맨투맨에 슬랙스/데님 조합이 딱 좋아요! 낮에는 햇살이 따뜻하니 가벼운 겉옷을 챙기세요.'
+            },
+            cloudy: {
+                pill: '⛅ 선선 · 13~17°C',
+                text: '🧥 추천 코디: 일교차가 큰 날씨입니다. 니트나 후드티 위에 가디건이나 바람막이 자켓을 걸치는 것을 추천합니다.'
+            },
+            rain: {
+                pill: '🌧️ 비 소식 · 우산 필수',
+                text: '☔ 추천 코디: 우산 필수! 젖기 쉬운 긴 바지보다는 조거 팬츠나 어두운 톤 하의에 방수 아우터를 추천합니다.'
+            },
+            cold: {
+                pill: '❄️ 한파 주의 · 0~6°C',
+                text: '🧣 추천 코디: 체감온도가 매우 낮습니다. 히트텍 이너에 두꺼운 패딩이나 울 코트, 목도리로 보온에 신경 쓰세요!'
+            }
         };
 
         function updateWeather() {
             const selectEl = document.getElementById('weather-select');
             const resultEl = document.getElementById('weather-result');
+            const pillEl = document.getElementById('weather-pill');
             if (!selectEl || !resultEl) return;
-            resultEl.textContent = weatherGuides[selectEl.value] || '';
+            const info = weatherGuides[selectEl.value];
+            if (info) {
+                resultEl.textContent = info.text;
+                if (pillEl) pillEl.textContent = info.pill;
+            }
         }
 
         function updateTimer() {
@@ -301,6 +288,7 @@
 
             const targetInput = document.getElementById('next-class-time');
             const box = document.getElementById('timer-result');
+            const pill = document.getElementById('timer-status-pill');
             if (!targetInput || !box || !targetInput.value) return;
 
             const parts = targetInput.value.split(':').map(Number);
@@ -312,13 +300,21 @@
             const diff = target - now;
             if (diff <= 0) {
                 box.textContent = '🔔 설정한 수업 시간이 이미 지났거나 현재 수업 중입니다!';
-                box.style.borderLeftColor = '#dc2626';
+                box.style.borderLeftColor = '#f43f5e';
+                if (pill) {
+                    pill.className = 'pill-badge pill-pink';
+                    pill.textContent = '수업 진행중';
+                }
             } else {
                 const hrs = Math.floor(diff / (1000 * 60 * 60));
                 const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
                 const secs = Math.floor((diff % (1000 * 60)) / 1000);
                 box.textContent = `⏰ 다음 수업까지 남은 공강 시간: ${hrs}시간 ${mins}분 ${secs}초`;
-                box.style.borderLeftColor = '#3b82f6';
+                box.style.borderLeftColor = '#818cf8';
+                if (pill) {
+                    pill.className = 'pill-badge pill-mint';
+                    pill.textContent = '공강 여유있음';
+                }
             }
         }
 

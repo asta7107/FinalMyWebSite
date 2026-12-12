@@ -34,7 +34,10 @@
 
             <!-- 2. 반응속도 테스트 -->
             <section class="card">
-                <h3>⚡ 반응속도 테스트</h3>
+                <h3>
+                    <span>⚡ 반응속도 테스트</span>
+                    <span class="pill-badge pill-mint">순발력</span>
+                </h3>
                 <p style="font-size:0.88rem; color:var(--muted);">패드가 <strong>초록색</strong>으로 변하는 순간 최대한 빠르게 클릭하세요!</p>
                 <div id="reaction-pad" onclick="handleReactionClick()">클릭하여 테스트 시작</div>
                 <div id="reaction-result" class="result-box">최고 기록: <strong id="best-ms-display">기록 없음</strong></div>
@@ -42,7 +45,10 @@
 
             <!-- 3. 가위바위보 대결 -->
             <section class="card">
-                <h3>✊✌️✋ 가위바위보 대결</h3>
+                <h3>
+                    <span>✊✌️✋ 가위바위보 대결</span>
+                    <span class="pill-badge pill-pink">AI 대전</span>
+                </h3>
                 <p style="font-size:0.88rem; color:var(--muted); margin-bottom:12px;">AI와의 심리전! 버튼을 눌러 승부를 겨루세요.</p>
                 <div style="display:flex; gap:8px;">
                     <button class="btn" style="flex:1;" onclick="playRPS('가위')">✌️ 가위</button>
@@ -60,7 +66,6 @@
     <script>
         renderLayout('games');
 
-        // 1. 숫자야구 로직
         let bbAnswer = [];
         let bbTries = 0;
         let bbFinished = false;
@@ -103,7 +108,7 @@
                 const state = getAppState();
                 state.gameStats.bbWins += 1;
                 saveAppState(state);
-                logBox.innerHTML = `<div style="color:#16a34a; font-weight:bold;">🎉 [${bbTries}회] ${val} ➔ 홈런(3S)! 정답입니다!</div>` + logBox.innerHTML;
+                logBox.innerHTML = `<div style="color:#10b981; font-weight:bold;">🎉 [${bbTries}회] ${val} ➔ 홈런(3S)! 정답입니다!</div>` + logBox.innerHTML;
                 showToast('숫자야구 승리 기록이 저장되었습니다!');
             } else {
                 const msg = (strike === 0 && ball === 0) ? 'OUT (일치 없음)' : `${strike}S ${ball}B`;
@@ -112,8 +117,7 @@
             document.getElementById('bb-input').value = '';
         }
 
-        // 2. 반응속도 테스트 로직
-        let rxState = 'idle'; // idle | waiting | ready
+        let rxState = 'idle';
         let rxTimer = null;
         let rxStartTime = 0;
 
@@ -129,25 +133,25 @@
 
             if (rxState === 'idle') {
                 rxState = 'waiting';
-                pad.style.background = '#dc2626';
+                pad.style.background = 'linear-gradient(135deg, #fb7185 0%, #f43f5e 100%)';
                 pad.textContent = '초록색으로 바뀔 때까지 기다리세요...';
                 const delay = 1500 + Math.random() * 2000;
                 rxTimer = setTimeout(() => {
                     rxState = 'ready';
                     rxStartTime = Date.now();
-                    pad.style.background = '#16a34a';
+                    pad.style.background = 'linear-gradient(135deg, #34d399 0%, #10b981 100%)';
                     pad.textContent = '지금 클릭하세요!!';
                 }, delay);
             } else if (rxState === 'waiting') {
                 clearTimeout(rxTimer);
                 rxState = 'idle';
-                pad.style.background = '#64748b';
+                pad.style.background = 'linear-gradient(135deg, #94a3b8 0%, #64748b 100%)';
                 pad.textContent = '너무 성급했어요! 다시 클릭하여 시작';
                 showToast('초록색으로 변한 뒤 클릭해야 합니다.');
             } else if (rxState === 'ready') {
                 const elapsed = Date.now() - rxStartTime;
                 rxState = 'idle';
-                pad.style.background = '#2563eb';
+                pad.style.background = 'linear-gradient(135deg, #818cf8 0%, #a78bfa 100%)';
                 pad.textContent = `${elapsed} ms! (다시 하려면 클릭)`;
 
                 const state = getAppState();
@@ -160,7 +164,6 @@
             }
         }
 
-        // 3. 가위바위보 로직
         function playRPS(userChoice) {
             const choices = ['가위', '바위', '보'];
             const aiChoice = choices[Math.floor(Math.random() * 3)];
@@ -178,11 +181,11 @@
                 (userChoice === '보' && aiChoice === '바위')
             ) {
                 outcome = '승리했습니다! 🎉';
-                color = '#16a34a';
+                color = '#10b981';
                 state.gameStats.rpsWin += 1;
             } else {
                 outcome = '패배했습니다 😅';
-                color = '#dc2626';
+                color = '#f43f5e';
                 state.gameStats.rpsLose += 1;
             }
             saveAppState(state);

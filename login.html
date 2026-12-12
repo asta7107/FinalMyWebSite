@@ -10,9 +10,10 @@
     <header id="app-header"></header>
 
     <main style="display:flex; justify-content:center; align-items:center;">
-        <div class="card" style="width:100%; max-width:430px; padding:2rem;">
+        <div class="card" style="width:100%; max-width:440px; padding:2.2rem;">
             <div style="text-align:center; margin-bottom:1.5rem;">
-                <h2 style="color:var(--primary); font-size:1.6rem;">🎓 CAO 로그인</h2>
+                <span class="pill-badge pill-lavender" style="margin-bottom:8px;">CAMPUS PORTAL LOGIN</span>
+                <h2 style="color:var(--text-strong); font-size:1.6rem; font-weight:800;">🎓 CAO 로그인</h2>
                 <p style="color:var(--muted); font-size:0.92rem; margin-top:4px;">학교 이메일(@ac.kr)로 로그인하고 내 기록을 연동하세요.</p>
             </div>
 
@@ -34,12 +35,12 @@
             <div style="margin:1.2rem 0; text-align:center; color:var(--muted); font-size:0.85rem;">또는 소셜 계정 간편 로그인</div>
 
             <div style="display:flex; flex-direction:column; gap:8px;">
-                <button type="button" class="btn btn-full" style="background:#fee500; color:#191919;" onclick="socialLogin('kakao', '카카오 학우')">💬 카카오 계정으로 3초 로그인</button>
-                <button type="button" class="btn btn-full" style="background:#03c75a; color:#ffffff;" onclick="socialLogin('naver', '네이버 학우')">N 네이버 계정으로 로그인</button>
+                <button type="button" class="btn btn-full" style="background:#fee500; color:#191919; box-shadow:none;" onclick="socialLogin('kakao', '카카오 학우')">💬 카카오 계정으로 3초 로그인</button>
+                <button type="button" class="btn btn-full" style="background:#03c75a; color:#ffffff; box-shadow:none;" onclick="socialLogin('naver', '네이버 학우')">N 네이버 계정으로 로그인</button>
             </div>
 
             <p style="text-align:center; margin-top:1.4rem; font-size:0.9rem; color:var(--muted);">
-                아직 CAO 회원이 아니신가요? <a href="signup.html" style="color:var(--primary-light); font-weight:bold;">회원가입 하기</a>
+                아직 CAO 회원이 아니신가요? <a href="signup.html" style="color:var(--primary-dark); font-weight:bold;">회원가입 하기</a>
             </p>
         </div>
     </main>
@@ -183,7 +184,6 @@
                 (acc) => acc && acc.email && acc.email.toLowerCase() === email.toLowerCase()
             );
 
-            // 등록된 계정이 없으면 회원가입 페이지로 안내 후 이동
             if (!matchedAccount) {
                 alert('등록된 계정이 없습니다. 회원가입 화면으로 이동합니다.');
                 location.href = `signup.html?email=${encodeURIComponent(email)}`;

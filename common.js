@@ -1,4 +1,4 @@
-// common.js - localStorage 기반 통합 상태 관리 및 공통 헤더/토스트 렌더링
+// common.js - localStorage 기반 통합 상태 관리 및 파스텔 사이드바 레이아웃 렌더링
 const STORAGE_KEY = 'CAO_APP_STATE_V1';
 
 const defaultState = {
@@ -46,7 +46,7 @@ function showToast(msg) {
     }
     const toast = document.createElement('div');
     toast.className = 'toast';
-    toast.textContent = msg;
+    toast.textContent = '✨ ' + msg;
     container.appendChild(toast);
     setTimeout(() => {
         toast.style.opacity = '0';
@@ -74,22 +74,28 @@ function renderLayout(activePage) {
     const state = getAppState();
     const headerEl = document.getElementById('app-header');
     if (headerEl) {
+        const planPill = state.selectedPlan
+            ? `<span class="pill-badge pill-pink" style="justify-content:center;">💎 Plus 구독중</span>`
+            : `<span class="pill-badge pill-mint" style="justify-content:center;">🌿 캠퍼스 온라인</span>`;
+
         const authHtml = state.user
-            ? `<span class="user-badge">🎓 ${state.user.nickname} (${state.user.studentId})</span>
+            ? `${planPill}
+               <span class="user-badge">🎓 ${state.user.nickname} (${state.user.studentId})</span>
                <button class="auth-btn" onclick="logoutUser()">로그아웃</button>`
-            : `<a href="login.html" class="auth-btn">로그인</a>
+            : `${planPill}
+               <a href="login.html" class="auth-btn">로그인</a>
                <a href="signup.html" class="auth-btn accent">회원가입</a>`;
 
         headerEl.innerHTML = `
             <a href="index.html" class="logo">🎓 CAO <span>Campus All In One</span></a>
             <nav>
-                <a href="index.html" class="${activePage === 'index' ? 'active' : ''}">1. 홈 / 브리핑</a>
-                <a href="tools.html" class="${activePage === 'tools' ? 'active' : ''}">2. 펀 & 정산 툴</a>
-                <a href="games.html" class="${activePage === 'games' ? 'active' : ''}">3. 미니게임 존</a>
-                <a href="food.html" class="${activePage === 'food' ? 'active' : ''}">4. 캠퍼스 맛집 & 리뷰</a>
-                <a href="mypage.html" class="${activePage === 'mypage' ? 'active' : ''}">5. 마이페이지</a>
-                <a href="cs.html" class="${activePage === 'cs' ? 'active' : ''}">6. 고객센터</a>
-                <a href="subscribe.html" class="${activePage === 'subscribe' ? 'active' : ''}">7. 멤버십 구독</a>
+                <a href="index.html" class="${activePage === 'index' ? 'active' : ''}">🏠 1. 홈 / 브리핑</a>
+                <a href="tools.html" class="${activePage === 'tools' ? 'active' : ''}">🧮 2. 펀 &amp; 정산 툴</a>
+                <a href="games.html" class="${activePage === 'games' ? 'active' : ''}">🎮 3. 미니게임 존</a>
+                <a href="food.html" class="${activePage === 'food' ? 'active' : ''}">🍜 4. 캠퍼스 맛집 &amp; 리뷰</a>
+                <a href="mypage.html" class="${activePage === 'mypage' ? 'active' : ''}">👤 5. 마이페이지</a>
+                <a href="cs.html" class="${activePage === 'cs' ? 'active' : ''}">📢 6. 고객센터</a>
+                <a href="subscribe.html" class="${activePage === 'subscribe' ? 'active' : ''}">💎 7. 멤버십 구독</a>
             </nav>
             <div class="auth-area">${authHtml}</div>
         `;
@@ -98,8 +104,8 @@ function renderLayout(activePage) {
     const footerEl = document.getElementById('app-footer');
     if (footerEl) {
         footerEl.innerHTML = `
-            <p><strong>CAO (Campus All In One)</strong> | 대학생 공강·정산·캠퍼스 라이프 통합 플랫폼</p>
-            <p style="margin-top:4px;">Designed & Coded by 2335035 진우성 | All Rights Reserved.</p>
+            <p><strong>CAO (Campus All In One)</strong> | 대학생 공강·정산·캠퍼스 라이프 통합 포털</p>
+            <p style="margin-top:4px;">Designed &amp; Coded by 2335035 진우성 | All Rights Reserved.</p>
         `;
     }
 }
