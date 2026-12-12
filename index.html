@@ -86,6 +86,204 @@
             margin: 2px 0;
         }
 
+        /* 달력 및 일정 관리 스타일 (파스텔 포털 테마 동기화) */
+        .cal-nav-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .cal-month-title {
+            font-size: 0.96rem;
+            font-weight: 800;
+            color: var(--text-strong);
+            min-width: 88px;
+            text-align: center;
+        }
+
+        .calendar-weekdays,
+        .calendar-days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            text-align: center;
+            gap: 5px;
+        }
+
+        .calendar-weekdays span {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--muted);
+            padding-bottom: 4px;
+        }
+
+        .calendar-days div {
+            padding: 8px 0;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            position: relative;
+            color: var(--text-strong);
+            transition: all 0.16s ease;
+        }
+
+        .calendar-days div.empty {
+            cursor: default;
+        }
+
+        .calendar-days div:hover:not(.empty) {
+            background: #eef2ff;
+            color: var(--primary-dark);
+        }
+
+        .calendar-days div.today {
+            border: 1.5px solid #818cf8;
+            background: #f5f3ff;
+        }
+
+        .calendar-days div.selected {
+            background: linear-gradient(120deg, #818cf8 0%, #f472b6 100%) !important;
+            color: #ffffff !important;
+            font-weight: 800;
+            box-shadow: 0 4px 12px rgba(129, 140, 248, 0.3);
+        }
+
+        .calendar-days div.has-event::after {
+            content: '';
+            width: 5px;
+            height: 5px;
+            background: #f43f5e;
+            border-radius: 50%;
+            position: absolute;
+            bottom: 3px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .calendar-days div.selected.has-event::after {
+            background: #ffffff;
+        }
+
+        .schedule-box {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px dashed #ddd6fe;
+        }
+
+        .schedule-box-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .schedule-box-header h4 {
+            margin: 0;
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: var(--text-strong);
+        }
+
+        .schedule-input-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .schedule-input-row input {
+            flex: 1;
+            margin: 0;
+            padding: 9px 13px;
+        }
+
+        .schedule-list {
+            list-style: none;
+            padding: 0;
+            margin: 10px 0 0 0;
+            max-height: 125px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .schedule-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            background: #fafaff;
+            border: 1px solid #e0e7ff;
+            padding: 7px 12px;
+            border-radius: 12px;
+            font-size: 0.88rem;
+            color: var(--text-strong);
+        }
+
+        .schedule-list li button {
+            background: #ffe4e6;
+            color: #be123c;
+            border: none;
+            border-radius: 999px;
+            padding: 2px 9px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .schedule-list li button:hover {
+            background: #fecdd3;
+        }
+
+        /* 임베드 지도 & 장소 메모 위젯 */
+        .map-embed-frame {
+            width: 100%;
+            height: 225px;
+            border: 1.5px solid #e0e7ff;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #f8fafc;
+        }
+
+        .map-embed-frame iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+        }
+
+        /* 날씨 상세 카드 위젯 */
+        .weather-hero-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 12px 14px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #f0f9ff 0%, #f5f3ff 100%);
+            border: 1px solid #e0e7ff;
+            margin-top: 8px;
+        }
+
+        .weather-big-icon {
+            font-size: 2.7rem;
+            line-height: 1;
+        }
+
+        .weather-temp-text {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--text-strong);
+            line-height: 1.15;
+        }
+
+        .weather-sub-meta {
+            font-size: 0.84rem;
+            color: var(--muted);
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
         @media (max-width: 960px) {
             .quick-icon-dock {
                 top: auto;
@@ -184,13 +382,25 @@
         </section>
 
         <div class="grid-2">
-            <!-- 1. 오늘의 캠퍼스 날씨 & 옷차림 -->
+            <!-- 1. 오늘의 캠퍼스 날씨 & 옷차림 (실시간 연동 + OOTD 추천) -->
             <section class="card">
                 <h3>
                     <span>🌤️ 오늘의 캠퍼스 날씨 &amp; 옷차림</span>
-                    <span class="pill-badge pill-sky" id="weather-pill">OOTD 추천</span>
+                    <span class="pill-badge pill-sky" id="weather-pill">실시간 동기화</span>
                 </h3>
-                <label for="weather-select">현재 캠퍼스 날씨 상태 선택</label>
+
+                <div class="weather-hero-row">
+                    <div class="weather-big-icon" id="live-weather-icon">⛅</div>
+                    <div style="flex:1;">
+                        <div style="display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;">
+                            <span class="weather-temp-text" id="live-weather-temp">--°C</span>
+                            <span class="pill-badge pill-lavender" id="live-weather-desc">대전 도마동 불러오는 중...</span>
+                        </div>
+                        <div class="weather-sub-meta" id="live-weather-detail">습도 --% · 풍속 --m/s</div>
+                    </div>
+                </div>
+
+                <label for="weather-select" style="margin-top:12px;">옷차림 가이드 프리셋 선택 (날씨 연동 시 자동 반영)</label>
                 <select id="weather-select" onchange="updateWeather()">
                     <option value="sunny">☀️ 맑고 포근함 (18°C ~ 22°C)</option>
                     <option value="cloudy">⛅ 구름 많고 선선함 (13°C ~ 17°C)</option>
@@ -214,29 +424,77 @@
         </div>
 
         <div class="grid-2">
-            <!-- 3. 오늘의 캠퍼스 명언 -->
-            <section class="card" id="quote-section">
+            <!-- 3. 일정 입력 가능 캠퍼스 달력 (기존 '오늘의 캠퍼스 명언' 대체) -->
+            <section class="card" id="calendar-section">
                 <h3>
-                    <span>💬 오늘의 캠퍼스 명언</span>
-                    <button class="btn btn-sm btn-outline" onclick="nextQuote()">다른 명언</button>
+                    <span>📅 캠퍼스 일정 달력</span>
+                    <div class="cal-nav-group">
+                        <button type="button" class="btn btn-sm btn-outline" id="prevMonth" aria-label="이전 달">&lt;</button>
+                        <span class="cal-month-title" id="currentMonthYear">2026년 12월</span>
+                        <button type="button" class="btn btn-sm btn-outline" id="nextMonth" aria-label="다음 달">&gt;</button>
+                    </div>
                 </h3>
-                <div id="quote-box" class="result-box" style="min-height:85px; display:flex; align-items:center; font-size:1rem; font-weight:600;"></div>
-            </section>
 
-            <!-- 4. 4대 핵심 기능 퀵 런처 -->
-            <section class="card">
-                <h3>
-                    <span>🚀 퀵 런처 (자주 쓰는 기능)</span>
-                    <span class="pill-badge pill-lavender">바로가기</span>
-                </h3>
-                <p style="font-size:0.9rem; color:var(--muted); margin-bottom:12px;">필요한 캠퍼스 유틸리티 페이지로 즉시 이동합니다.</p>
-                <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-                    <a href="tools.html#dutch" class="btn">💰 스마트 더치페이</a>
-                    <a href="tools.html#ladder" class="btn btn-accent">🪜 벌칙 사다리타기</a>
-                    <a href="games.html" class="btn btn-outline">⚾ 공강 미니게임 존</a>
-                    <a href="food.html" class="btn btn-outline">🍜 학교 앞 맛집 피드</a>
+                <div class="calendar-weekdays">
+                    <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+                </div>
+                <div class="calendar-days" id="calendarDays"></div>
+
+                <div class="schedule-box">
+                    <div class="schedule-box-header">
+                        <h4 id="selectedDateText">오늘 일정</h4>
+                        <span class="pill-badge pill-pink" id="selectedDateBadge">날짜 선택</span>
+                    </div>
+                    <div class="schedule-input-row">
+                        <input type="text" id="scheduleInput" placeholder="예: 14시 도마동 팀플 / 과제 제출">
+                        <button type="button" class="btn btn-sm btn-accent" id="addScheduleBtn">추가</button>
+                    </div>
+                    <ul id="scheduleList" class="schedule-list"></ul>
                 </div>
             </section>
+
+            <!-- 4. 임베드 지도 & 장소/약속 메모 + 퀵 런처 -->
+            <div style="display:flex; flex-direction:column; gap:1.5rem;">
+                <section class="card" id="map-section">
+                    <h3>
+                        <span>🗺️ 캠퍼스 지도 &amp; 장소 일정</span>
+                        <span class="pill-badge pill-sky">지도 임베드</span>
+                    </h3>
+                    <div class="map-embed-frame">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3214.288261051965!2d127.36386547629886!3d36.32956929408862!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x35654c1965481693%3A0x60032d18a91a453!2z67Cw7J6s64yA7ZWZ6rWQ!5e0!3m2!1sko!2skr!4v1700000000000!5m2!1sko!2skr"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            title="캠퍼스 주변 임베드 지도">
+                        </iframe>
+                    </div>
+                    <div class="schedule-box" style="margin-top:12px; padding-top:10px;">
+                        <div class="schedule-box-header">
+                            <h4 id="mapDateLabel">선택 날짜 장소·약속 메모</h4>
+                            <span class="pill-badge pill-lavender">위치 일정</span>
+                        </div>
+                        <div class="schedule-input-row">
+                            <input type="text" id="mapSpotInput" placeholder="예: 정문 앞 카페 / 2공학관 302호 모임">
+                            <button type="button" class="btn btn-sm" id="addMapSpotBtn">장소 저장</button>
+                        </div>
+                        <ul id="mapSpotList" class="schedule-list"></ul>
+                    </div>
+                </section>
+
+                <section class="card">
+                    <h3>
+                        <span>🚀 퀵 런처 (자주 쓰는 기능)</span>
+                        <span class="pill-badge pill-lavender">바로가기</span>
+                    </h3>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                        <a href="tools.html#dutch" class="btn">💰 스마트 더치페이</a>
+                        <a href="tools.html#ladder" class="btn btn-accent">🪜 벌칙 사다리타기</a>
+                        <a href="games.html" class="btn btn-outline">⚾ 공강 미니게임 존</a>
+                        <a href="food.html" class="btn btn-outline">🍜 학교 앞 맛집 피드</a>
+                    </div>
+                </section>
+            </div>
         </div>
     </main>
 
@@ -248,6 +506,9 @@
             renderLayout('index');
         }
 
+        /* ==========================================
+           1. 날씨 & 옷차림 연동 (Open-Meteo + OOTD)
+           ========================================== */
         const weatherGuides = {
             sunny: {
                 pill: '☀️ 맑음 · 18~22°C',
@@ -279,6 +540,49 @@
             }
         }
 
+        function mapWeatherCodeToPreset(code, temp) {
+            if (code >= 51) return { icon: code >= 71 ? '❄️' : '🌧️', desc: code >= 71 ? '눈/진눈깨비' : '비/소나기', preset: code >= 71 ? 'cold' : 'rain' };
+            if (temp <= 7) return { icon: '❄️', desc: code === 0 ? '맑고 추움' : '쌀쌀한 날씨', preset: 'cold' };
+            if (code === 0) return { icon: '☀️', desc: '맑음', preset: 'sunny' };
+            if (code <= 3) return { icon: '⛅', desc: '구름 조금', preset: 'cloudy' };
+            return { icon: '🌫️', desc: '안개/흐림', preset: 'cloudy' };
+        }
+
+        async function fetchLiveWeather() {
+            const lat = 36.3296;
+            const lon = 127.3664;
+            const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&timezone=Asia%2FSeoul`;
+
+            try {
+                const res = await fetch(url);
+                const data = await res.json();
+                const current = data.current;
+                const tempRounded = Math.round(current.temperature_2m);
+                const mapped = mapWeatherCodeToPreset(current.weather_code, tempRounded);
+
+                const iconEl = document.getElementById('live-weather-icon');
+                const tempEl = document.getElementById('live-weather-temp');
+                const descEl = document.getElementById('live-weather-desc');
+                const detailEl = document.getElementById('live-weather-detail');
+                const selectEl = document.getElementById('weather-select');
+
+                if (iconEl) iconEl.textContent = mapped.icon;
+                if (tempEl) tempEl.textContent = `${tempRounded}°C`;
+                if (descEl) descEl.textContent = `대전 도마동 · ${mapped.desc}`;
+                if (detailEl) detailEl.textContent = `습도 ${current.relative_humidity_2m}% · 풍속 ${current.wind_speed_10m}m/s`;
+                if (selectEl) {
+                    selectEl.value = mapped.preset;
+                    updateWeather();
+                }
+            } catch (err) {
+                const descEl = document.getElementById('live-weather-desc');
+                if (descEl) descEl.textContent = '실시간 날씨 조회 실패 (프리셋 선택 가능)';
+            }
+        }
+
+        /* ==========================================
+           2. 실시간 공강 타임머신
+           ========================================== */
         function updateTimer() {
             const now = new Date();
             const currentTimeEl = document.getElementById('current-time');
@@ -318,25 +622,208 @@
             }
         }
 
-        const quotes = [
-            '“공강 1시간은 10분처럼 흐르고, 전공 수업 10분은 1시간처럼 흐른다.”',
-            '“오늘 미룬 과제는 내일의 나를 배신하지 않고 반드시 찾아온다.”',
-            '“팀플의 완성은 자료조사가 아니라 깔끔한 더치페이 정산에서 끝난다.”',
-            '“점심 메뉴를 빨리 정하는 자가 학식당 줄을 먼저 선점한다.”',
-            '“성적은 잠시지만, 공강 시간에 친구들과 웃었던 기억은 평생 간다.”'
-        ];
-        let quoteIdx = 0;
+        /* ==========================================
+           3. 일정 입력 가능 달력 + 지도 장소 메모
+           ========================================== */
+        const SCHEDULE_STORAGE_KEY = 'CAO_CAMPUS_SCHEDULES_V1';
+        const MAP_SPOT_STORAGE_KEY = 'CAO_CAMPUS_MAP_SPOTS_V1';
 
-        function nextQuote() {
-            const quoteBox = document.getElementById('quote-box');
-            if (!quoteBox) return;
-            quoteBox.textContent = quotes[quoteIdx];
-            quoteIdx = (quoteIdx + 1) % quotes.length;
+        function formatDateKey(date) {
+            const y = date.getFullYear();
+            const m = String(date.getMonth() + 1).padStart(2, '0');
+            const d = String(date.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
         }
 
+        function loadMapByKey(key) {
+            try {
+                const parsed = JSON.parse(localStorage.getItem(key) || '{}');
+                return parsed && typeof parsed === 'object' ? parsed : {};
+            } catch (e) {
+                return {};
+            }
+        }
+
+        let currentMonthDate = new Date();
+        let selectedDateStr = formatDateKey(new Date());
+        let schedulesData = loadMapByKey(SCHEDULE_STORAGE_KEY);
+        let mapSpotsData = loadMapByKey(MAP_SPOT_STORAGE_KEY);
+
+        function renderCalendar() {
+            const monthYearEl = document.getElementById('currentMonthYear');
+            const daysEl = document.getElementById('calendarDays');
+            if (!monthYearEl || !daysEl) return;
+
+            const year = currentMonthDate.getFullYear();
+            const month = currentMonthDate.getMonth();
+            monthYearEl.textContent = `${year}년 ${month + 1}월`;
+
+            const firstDay = new Date(year, month, 1).getDay();
+            const lastDate = new Date(year, month + 1, 0).getDate();
+            const todayStr = formatDateKey(new Date());
+
+            daysEl.innerHTML = '';
+
+            for (let i = 0; i < firstDay; i++) {
+                const emptyDiv = document.createElement('div');
+                emptyDiv.classList.add('empty');
+                daysEl.appendChild(emptyDiv);
+            }
+
+            for (let day = 1; day <= lastDate; day++) {
+                const dateKey = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const dayDiv = document.createElement('div');
+                dayDiv.textContent = day;
+
+                if (dateKey === todayStr) dayDiv.classList.add('today');
+                if (dateKey === selectedDateStr) dayDiv.classList.add('selected');
+
+                const hasSchedule = Array.isArray(schedulesData[dateKey]) && schedulesData[dateKey].length > 0;
+                const hasSpot = Array.isArray(mapSpotsData[dateKey]) && mapSpotsData[dateKey].length > 0;
+                if (hasSchedule || hasSpot) {
+                    dayDiv.classList.add('has-event');
+                }
+
+                dayDiv.addEventListener('click', () => {
+                    selectedDateStr = dateKey;
+                    renderCalendar();
+                    renderDatePanels();
+                });
+
+                daysEl.appendChild(dayDiv);
+            }
+        }
+
+        function renderDatePanels() {
+            const dateTitle = document.getElementById('selectedDateText');
+            const dateBadge = document.getElementById('selectedDateBadge');
+            const scheduleListEl = document.getElementById('scheduleList');
+            const mapDateLabelEl = document.getElementById('mapDateLabel');
+            const mapSpotListEl = document.getElementById('mapSpotList');
+
+            if (dateTitle) dateTitle.textContent = `${selectedDateStr} 일정`;
+            if (mapDateLabelEl) mapDateLabelEl.textContent = `${selectedDateStr} 장소·약속 메모`;
+
+            const dayEvents = schedulesData[selectedDateStr] || [];
+            const daySpots = mapSpotsData[selectedDateStr] || [];
+            if (dateBadge) {
+                dateBadge.textContent = `일정 ${dayEvents.length} · 장소 ${daySpots.length}`;
+            }
+
+            if (scheduleListEl) {
+                scheduleListEl.innerHTML = '';
+                if (dayEvents.length === 0) {
+                    scheduleListEl.innerHTML = `<li style="color:#94a3b8; justify-content:center;">등록된 일정이 없습니다.</li>`;
+                } else {
+                    dayEvents.forEach((item, idx) => {
+                        const li = document.createElement('li');
+                        const span = document.createElement('span');
+                        span.textContent = item;
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.textContent = '삭제';
+                        btn.addEventListener('click', () => {
+                            schedulesData[selectedDateStr].splice(idx, 1);
+                            if (schedulesData[selectedDateStr].length === 0) {
+                                delete schedulesData[selectedDateStr];
+                            }
+                            localStorage.setItem(SCHEDULE_STORAGE_KEY, JSON.stringify(schedulesData));
+                            renderCalendar();
+                            renderDatePanels();
+                            if (typeof showToast === 'function') showToast('일정이 삭제되었습니다.');
+                        });
+                        li.appendChild(span);
+                        li.appendChild(btn);
+                        scheduleListEl.appendChild(li);
+                    });
+                }
+            }
+
+            if (mapSpotListEl) {
+                mapSpotListEl.innerHTML = '';
+                if (daySpots.length === 0) {
+                    mapSpotListEl.innerHTML = `<li style="color:#94a3b8; justify-content:center;">저장된 장소 메모가 없습니다.</li>`;
+                } else {
+                    daySpots.forEach((spot, idx) => {
+                        const li = document.createElement('li');
+                        const span = document.createElement('span');
+                        span.textContent = `📍 ${spot}`;
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.textContent = '삭제';
+                        btn.addEventListener('click', () => {
+                            mapSpotsData[selectedDateStr].splice(idx, 1);
+                            if (mapSpotsData[selectedDateStr].length === 0) {
+                                delete mapSpotsData[selectedDateStr];
+                            }
+                            localStorage.setItem(MAP_SPOT_STORAGE_KEY, JSON.stringify(mapSpotsData));
+                            renderCalendar();
+                            renderDatePanels();
+                            if (typeof showToast === 'function') showToast('장소 메모가 삭제되었습니다.');
+                        });
+                        li.appendChild(span);
+                        li.appendChild(btn);
+                        mapSpotListEl.appendChild(li);
+                    });
+                }
+            }
+        }
+
+        function addSelectedSchedule() {
+            const inputEl = document.getElementById('scheduleInput');
+            if (!inputEl) return;
+            const text = inputEl.value.trim();
+            if (!text) return;
+
+            if (!schedulesData[selectedDateStr]) schedulesData[selectedDateStr] = [];
+            schedulesData[selectedDateStr].push(text);
+            localStorage.setItem(SCHEDULE_STORAGE_KEY, JSON.stringify(schedulesData));
+            inputEl.value = '';
+            renderCalendar();
+            renderDatePanels();
+            if (typeof showToast === 'function') showToast(`${selectedDateStr} 일정이 저장되었습니다.`);
+        }
+
+        function addSelectedMapSpot() {
+            const inputEl = document.getElementById('mapSpotInput');
+            if (!inputEl) return;
+            const text = inputEl.value.trim();
+            if (!text) return;
+
+            if (!mapSpotsData[selectedDateStr]) mapSpotsData[selectedDateStr] = [];
+            mapSpotsData[selectedDateStr].push(text);
+            localStorage.setItem(MAP_SPOT_STORAGE_KEY, JSON.stringify(mapSpotsData));
+            inputEl.value = '';
+            renderCalendar();
+            renderDatePanels();
+            if (typeof showToast === 'function') showToast(`${selectedDateStr} 장소 메모가 저장되었습니다.`);
+        }
+
+        document.getElementById('prevMonth')?.addEventListener('click', () => {
+            currentMonthDate.setMonth(currentMonthDate.getMonth() - 1);
+            renderCalendar();
+        });
+
+        document.getElementById('nextMonth')?.addEventListener('click', () => {
+            currentMonthDate.setMonth(currentMonthDate.getMonth() + 1);
+            renderCalendar();
+        });
+
+        document.getElementById('addScheduleBtn')?.addEventListener('click', addSelectedSchedule);
+        document.getElementById('scheduleInput')?.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') addSelectedSchedule();
+        });
+
+        document.getElementById('addMapSpotBtn')?.addEventListener('click', addSelectedMapSpot);
+        document.getElementById('mapSpotInput')?.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') addSelectedMapSpot();
+        });
+
         updateWeather();
+        fetchLiveWeather();
         updateTimer();
-        nextQuote();
+        renderCalendar();
+        renderDatePanels();
         setInterval(updateTimer, 1000);
     </script>
 </body>
