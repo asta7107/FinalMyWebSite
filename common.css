@@ -499,41 +499,57 @@ input:focus, select:focus, textarea:focus {
 /* 태블릿 / 모바일 반응형 처리 */
 @media (max-width: 960px) {
     header#app-header {
-        position: sticky;
-        top: 0;
+        position: static;
         width: 100%;
         height: auto;
         flex-direction: row;
         flex-wrap: wrap;
         align-items: center;
-        justify-content: space-between;
-        padding: 0.9rem 1.2rem;
+        justify-content: center;
+        gap: 10px;
+        padding: 0.9rem 0.9rem 0.6rem;
         border-right: none;
         border-bottom: 1px solid rgba(199, 210, 254, 0.65);
+        overflow: visible;
     }
 
     .logo {
+        flex: 0 0 100%;
         flex-direction: row;
         align-items: center;
+        justify-content: center;
         border-bottom: none;
         padding: 0;
     }
 
+    /* 메뉴: 한 줄 전체를 쓰고 좌우로 밀어서 보기 */
     header#app-header nav {
-        flex-direction: row;
-        flex-wrap: wrap;
         order: 3;
-        width: 100%;
-        padding-top: 0.5rem;
+        flex: 0 0 100%;
+        min-width: 0;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding: 4px 0 6px;
     }
 
     header#app-header nav a {
-        padding: 7px 12px;
+        flex: 0 0 auto;
+        white-space: nowrap;
+        padding: 8px 13px;
         font-size: 0.85rem;
     }
 
+    header#app-header nav a:hover {
+        transform: none;
+    }
+
     .auth-area {
+        flex: 0 0 100%;
         flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
         border-top: none;
         padding-top: 0;
     }
@@ -544,7 +560,22 @@ input:focus, select:focus, textarea:focus {
     }
 
     main {
-        padding: 1.4rem 1.1rem 2.5rem;
+        padding: 1.2rem 0.9rem 2.5rem;
+        word-break: keep-all;
+        overflow-wrap: break-word;
+        min-height: 0;
+    }
+
+    .grid-2, .grid-3 {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .card {
+        padding: 1.2rem;
+    }
+
+    .card h3 {
+        flex-wrap: wrap;
     }
 
     .food-ad-banner {
@@ -553,5 +584,16 @@ input:focus, select:focus, textarea:focus {
 
     .food-ad-content h2 {
         font-size: 1.38rem;
+    }
+
+    /* 홈 하단 아이콘 바가 푸터와 알림을 가리지 않게 */
+    body:has(.quick-icon-dock) {
+        padding-bottom: 90px;
+    }
+
+    #toast-container {
+        left: 16px;
+        right: 16px;
+        bottom: 90px;
     }
 }
