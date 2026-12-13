@@ -71,6 +71,7 @@ function logoutUser() {
 }
 
 function renderLayout(activePage) {
+    renderQuickDock(activePage);
     const state = getAppState();
     const headerEl = document.getElementById('app-header');
     if (headerEl) {
@@ -108,4 +109,73 @@ function renderLayout(activePage) {
             <p style="margin-top:4px;">Designed &amp; Coded by 2335035 진우성 | All Rights Reserved.</p>
         `;
     }
+}
+
+// 하단 퀵메뉴: 모든 페이지에서 공통으로 사용
+function renderQuickDock(activePage) {
+    // index.html에 직접 적혀 있던 퀵메뉴가 있으면 지워서 중복을 막음
+    document.querySelectorAll('.quick-icon-dock').forEach(el => el.remove());
+
+    const dock = document.createElement('aside');
+    dock.className = 'quick-icon-dock';
+    dock.setAttribute('aria-label', '빠른 이동 메뉴');
+    dock.innerHTML = `
+        <a href="index.html" class="quick-dock-item" data-tooltip="홈으로 이동">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 10.5L12 3l9 7.5"></path>
+                <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"></path>
+            </svg>
+        </a>
+        <div class="quick-dock-divider"></div>
+
+        <a href="food.html" class="quick-dock-item" data-tooltip="캠퍼스 맛집 &amp; 리뷰">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 9l1.5-5h11L17 9"></path>
+                <path d="M3 9a2 2 0 0 0 2 2 2 2 0 0 0 2-2 2 2 0 0 0 2 2 2 2 0 0 0 2-2 2 2 0 0 0 2 2 2 2 0 0 0 2-2"></path>
+                <path d="M4.5 11v4"></path>
+                <rect x="8" y="13" width="13" height="8" rx="2"></rect>
+                <line x1="11" y1="16" x2="18" y2="16"></line>
+                <line x1="11" y1="18.5" x2="16" y2="18.5"></line>
+                <circle cx="19.5" cy="6.5" r="2.5"></circle>
+            </svg>
+        </a>
+
+        <a href="games.html" class="quick-dock-item" data-tooltip="미니게임 존">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <line x1="12" y1="2.5" x2="12" y2="5"></line>
+                <line x1="7.5" y1="3.8" x2="9" y2="5.8"></line>
+                <line x1="16.5" y1="3.8" x2="15" y2="5.8"></line>
+                <path d="M6.5 8.5h11a4.5 4.5 0 0 1 4.2 6l-1.2 3.5a2 2 0 0 1-2.8 1.1l-2.7-1.6H9l-2.7 1.6a2 2 0 0 1-2.8-1.1L2.3 14.5a4.5 4.5 0 0 1 4.2-6z"></path>
+                <path d="M8 11.5v3M6.5 13h3"></path>
+                <circle cx="16.5" cy="11.5" r="1"></circle>
+                <circle cx="16.5" cy="14.5" r="1"></circle>
+                <circle cx="15" cy="13" r="1"></circle>
+                <circle cx="18" cy="13" r="1"></circle>
+            </svg>
+        </a>
+
+        <a href="tools.html" class="quick-dock-item" data-tooltip="펀 &amp; 정산 툴">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4.5 11.5A7.5 7.5 0 0 1 16.5 5.8"></path>
+                <polyline points="14.5 6.3 17 6 16.5 3.5"></polyline>
+                <path d="M19.5 12.5A7.5 7.5 0 0 1 7.5 18.2"></path>
+                <polyline points="9.5 17.7 7 18 7.5 20.5"></polyline>
+                <ellipse cx="12" cy="11" rx="4.5" ry="2"></ellipse>
+                <path d="M7.5 11v3.5c0 1.1 2 2 4.5 2s4.5-.9 4.5-2V11"></path>
+            </svg>
+        </a>
+
+        <div class="quick-dock-divider"></div>
+
+        <a href="mypage.html" class="quick-dock-item" data-tooltip="마이페이지">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="8.5" r="3.5"></circle>
+                <path d="M5 19.5a7 7 0 0 1 14 0"></path>
+            </svg>
+        </a>
+    
+    `;
+    const current = dock.querySelector(`a[href="${activePage}.html"]`);
+    if (current) current.classList.add('active');
+    document.body.appendChild(dock);
 }

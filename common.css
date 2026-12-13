@@ -496,6 +496,11 @@ input:focus, select:focus, textarea:focus {
     to { opacity: 1; transform: translateY(0); }
 }
 
+/* 퀵메뉴: PC에서는 홈(index.html)의 자체 스타일로만 표시 */
+.quick-icon-dock {
+    display: none;
+}
+
 /* 태블릿 / 모바일 반응형 처리 */
 @media (max-width: 960px) {
     header#app-header {
@@ -595,5 +600,54 @@ input:focus, select:focus, textarea:focus {
         left: 16px;
         right: 16px;
         bottom: 90px;
+    }
+
+    /* 하단 퀵메뉴 */
+    .quick-icon-dock {
+        position: fixed;
+        left: 50%;
+        bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+        transform: translateX(-50%);
+        z-index: 250;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 12px;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(14px);
+        border: 1px solid #ddd6fe;
+        border-radius: 999px;
+        box-shadow: 0 10px 28px rgba(99, 102, 241, 0.14);
+    }
+
+    .quick-dock-item {
+        width: 42px;
+        height: 42px;
+        border-radius: 999px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #475569;
+    }
+
+    .quick-dock-item svg {
+        width: 22px;
+        height: 22px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.9;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .quick-dock-item.active {
+        background: linear-gradient(135deg, #e0e7ff 0%, #fce7f3 100%);
+        color: #4f46e5;
+    }
+
+    .quick-dock-divider {
+        width: 1px;
+        height: 22px;
+        background: #e0e7ff;
     }
 }
